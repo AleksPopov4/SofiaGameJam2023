@@ -2,6 +2,8 @@ extends CanvasLayer
 
 
 @export var inventory : QuiverInventory
+@export var end_screen_scene: PackedScene
+
 
 func _ready():
 	Globals.connect("PLAYER_DIED", OnPlayerDeath)
@@ -15,7 +17,10 @@ func change_bullet_ui(new_texture, new_name):
 		
 
 func OnPlayerDeath():
-	$PopUp.show()
+	#$PopUp.show()
+	var end_screen_instance = end_screen_scene.instantiate()
+	add_child(end_screen_instance)
+	end_screen_instance.set_defeat()	
 
 func OnBossDeath():
 	$Winner.show()

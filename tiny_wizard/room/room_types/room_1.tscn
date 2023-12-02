@@ -1,0 +1,111 @@
+[gd_scene load_steps=16 format=3 uid="uid://d01c1dqufo578"]
+
+[ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
+[ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="4_p2p1n"]
+[ext_resource type="PackedScene" uid="uid://cnoc26x8qgyyw" path="res://tiny_wizard/enemies/black_fly/black_fly.tscn" id="7_5ujl4"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="8_ninht"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="9_6yuyk"]
+
+[sub_resource type="Resource" id="Resource_yloqm"]
+resource_local_to_scene = true
+script = ExtResource("8_ninht")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_6453l"]
+resource_local_to_scene = true
+script = ExtResource("9_6yuyk")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="Resource" id="Resource_wn5vi"]
+resource_local_to_scene = true
+script = ExtResource("8_ninht")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_vg3c0"]
+resource_local_to_scene = true
+script = ExtResource("9_6yuyk")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="Resource" id="Resource_jdsks"]
+resource_local_to_scene = true
+script = ExtResource("8_ninht")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_v85ja"]
+resource_local_to_scene = true
+script = ExtResource("9_6yuyk")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="Resource" id="Resource_c3r0d"]
+resource_local_to_scene = true
+script = ExtResource("8_ninht")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_6sh7p"]
+resource_local_to_scene = true
+script = ExtResource("9_6yuyk")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="Resource" id="Resource_7u3cb"]
+resource_local_to_scene = true
+script = ExtResource("8_ninht")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_s16om"]
+resource_local_to_scene = true
+script = ExtResource("9_6yuyk")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[node name="Room" instance=ExtResource("1_o627n")]
+
+[node name="TileMap" parent="." index="5"]
+layer_0/tile_data = PackedInt32Array(327685, 0, 0, 131077, 0, 0)
+
+[node name="BlackFly" parent="Enemies" index="0" instance=ExtResource("7_5ujl4")]
+position = Vector2(763, 380)
+character_stats = SubResource("Resource_yloqm")
+physics_stats = SubResource("Resource_6453l")
+
+[node name="BlackFly2" parent="Enemies" index="1" instance=ExtResource("7_5ujl4")]
+position = Vector2(759, 229)
+character_stats = SubResource("Resource_wn5vi")
+physics_stats = SubResource("Resource_vg3c0")
+
+[node name="BlackFly3" parent="Enemies" index="2" instance=ExtResource("7_5ujl4")]
+position = Vector2(840, 305)
+character_stats = SubResource("Resource_jdsks")
+physics_stats = SubResource("Resource_v85ja")
+
+[node name="BlackFly4" parent="Enemies" index="3" instance=ExtResource("7_5ujl4")]
+position = Vector2(821, 241)
+character_stats = SubResource("Resource_c3r0d")
+physics_stats = SubResource("Resource_6sh7p")
+
+[node name="BlackFly5" parent="Enemies" index="4" instance=ExtResource("7_5ujl4")]
+position = Vector2(821, 359)
+character_stats = SubResource("Resource_7u3cb")
+physics_stats = SubResource("Resource_s16om")
+
+[node name="Barrel" parent="." index="7" instance=ExtResource("4_p2p1n")]
+position = Vector2(774, 290)
+
+[node name="Barrel2" parent="." index="8" instance=ExtResource("4_p2p1n")]
+position = Vector2(897, 141)
+
+[node name="Barrel3" parent="." index="9" instance=ExtResource("4_p2p1n")]
+position = Vector2(891, 443)

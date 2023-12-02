@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cldrc7kr8dafm"]
+
+[ext_resource type="PackedScene" uid="uid://bfb5p6vrxtur1" path="res://tiny_wizard/player/weapon/bullet/arrow.tscn" id="1_kaluo"]
+[ext_resource type="Script" path="res://tiny_wizard/player/weapon/bullet/poison_arrow.gd" id="2_q62qe"]
+
+[node name="PoisonArrow" instance=ExtResource("1_kaluo")]
+script = ExtResource("2_q62qe")
+labelName = "POISON"
+speed = 700.0
+life_time = 0.0
+damage = 5.0
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+modulate = Color(0, 1, 0, 1)

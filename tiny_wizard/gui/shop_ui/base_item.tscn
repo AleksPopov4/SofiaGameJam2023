@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://b07scjppvjojd"]
+
+[ext_resource type="Texture2D" uid="uid://dmep3cot0jeb5" path="res://tiny_wizard/assets/placeholder_art/pets/snake.png" id="1_cfu1b"]
+[ext_resource type="Script" path="res://tiny_wizard/gui/shop_ui/base_item.gd" id="1_gbdat"]
+[ext_resource type="Resource" uid="uid://bpvgw7v25bbsx" path="res://tiny_wizard/player/inventory/inventory.tres" id="2_buhgg"]
+[ext_resource type="FontFile" uid="uid://cgo4jh88hp7ca" path="res://tiny_wizard/assets/fonts/Qafientola.otf" id="3_m1tmy"]
+[ext_resource type="Texture2D" uid="uid://bqujprs0eplos" path="res://tiny_wizard/assets/placeholder_art/gui/box.png" id="5_61kfk"]
+[ext_resource type="Texture2D" uid="uid://dr1liiidwehes" path="res://tiny_wizard/assets/placeholder_art/gui/coin.png" id="6_07ih6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1pd5p"]
+radius = 40.0
+height = 198.0
+
+[node name="BaseItem" type="Node2D"]
+script = ExtResource("1_gbdat")
+inventory = ExtResource("2_buhgg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_cfu1b")
+
+[node name="DescriptionFrame" type="TextureRect" parent="."]
+offset_left = -54.0
+offset_top = -141.0
+offset_right = 63.0
+offset_bottom = -72.0
+texture = ExtResource("5_61kfk")
+expand_mode = 1
+
+[node name="Description" type="Label" parent="DescriptionFrame"]
+offset_left = -46.0
+offset_top = 5.0
+offset_right = 167.0
+offset_bottom = 74.0
+theme_override_fonts/font = ExtResource("3_m1tmy")
+theme_override_font_sizes/font_size = 20
+text = "ATTACKS THE CLOSEST ENEMY WITH POISON PROJECTILES"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = -30.0
+offset_top = -63.0
+offset_right = 35.0
+offset_bottom = -31.0
+texture = ExtResource("5_61kfk")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect2"]
+unique_name_in_owner = true
+offset_left = 12.0
+offset_top = 7.0
+offset_right = 64.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("3_m1tmy")
+theme_override_font_sizes/font_size = 18
+text = "3"
+
+[node name="Coin" type="TextureRect" parent="TextureRect2"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 5.0
+offset_right = 54.0
+offset_bottom = 26.0
+texture = ExtResource("6_07ih6")
+expand_mode = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(1, 38)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_1pd5p")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

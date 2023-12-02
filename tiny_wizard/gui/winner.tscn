@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://bil6g6suurpgp"]
+
+[ext_resource type="PackedScene" uid="uid://cjddeedqbs43" path="res://tiny_wizard/gui/pop_up.tscn" id="1_1ilm3"]
+[ext_resource type="Script" path="res://tiny_wizard/gui/winner.gd" id="1_6dpje"]
+[ext_resource type="Texture2D" uid="uid://bqujprs0eplos" path="res://tiny_wizard/assets/placeholder_art/gui/box.png" id="1_smo3t"]
+[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="2_q5vwy"]
+
+[node name="Winner" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6dpje")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -119.0
+offset_right = 145.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_smo3t")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 393.0
+offset_top = 355.0
+offset_right = 624.0
+offset_bottom = 431.0
+theme_override_fonts/font = ExtResource("2_q5vwy")
+theme_override_font_sizes/font_size = 30
+text = "CONGRATULATIONS
+YOU WON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PopUp" parent="." instance=ExtResource("1_1ilm3")]
+layout_mode = 1
+offset_top = 125.0
+offset_bottom = 125.0
+
+[connection signal="OnButtonPressed" from="PopUp" to="." method="_on_pop_up_on_button_pressed"]
+[connection signal="OnEnterPressed" from="PopUp" to="." method="_on_pop_up_on_enter_pressed"]

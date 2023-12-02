@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://caeod3jromxys"]
+
+[ext_resource type="Texture2D" uid="uid://cc11n0hhhorga" path="res://tiny_wizard/assets/placeholder_art/cirle_particle.png" id="1_p0abf"]
+
+[sub_resource type="Curve" id="Curve_5pkwd"]
+_data = [Vector2(0, 1), 0.0, 1.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_jvw6x"]
+curve = SubResource("Curve_5pkwd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticlesMaterial_a2mvr"]
+particle_flag_disable_z = true
+direction = Vector3(100, 0, 0)
+spread = 180.0
+gravity = Vector3(0, 5, 0)
+initial_velocity_max = 8.86
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+scale_min = 0.07
+scale_max = 0.18
+scale_curve = SubResource("CurveTexture_jvw6x")
+color = Color(1, 0.0941176, 0, 1)
+
+[node name="RedFireParticles" type="GPUParticles2D"]
+position = Vector2(-16, -9)
+process_material = SubResource("ParticlesMaterial_a2mvr")
+texture = ExtResource("1_p0abf")
+speed_scale = 3.51

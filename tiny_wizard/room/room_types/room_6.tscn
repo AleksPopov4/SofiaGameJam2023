@@ -1,0 +1,87 @@
+[gd_scene load_steps=17 format=3 uid="uid://bog1ldcsq4qxe"]
+
+[ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
+[ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="2_5vhe4"]
+[ext_resource type="PackedScene" uid="uid://8gachgsj3jdx" path="res://tiny_wizard/enemies/red_fly/red_fly.tscn" id="3_7u7tu"]
+[ext_resource type="PackedScene" uid="uid://bu83qkq8qqvg6" path="res://tiny_wizard/interactable_objects/chests/chest.tscn" id="3_rxhyj"]
+[ext_resource type="Resource" uid="uid://6d63alr8jx35" path="res://tiny_wizard/items/coin/coin.tres" id="3_u0lwx"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="4_1orwj"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="5_v7c6v"]
+[ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="6_r8ioo"]
+[ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="9_i0ahe"]
+[ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="10_biuaq"]
+
+[sub_resource type="Resource" id="Resource_3h8km"]
+resource_local_to_scene = true
+script = ExtResource("4_1orwj")
+max_life = 65
+
+[sub_resource type="Resource" id="Resource_wol4w"]
+resource_local_to_scene = true
+script = ExtResource("5_v7c6v")
+max_speed = 90.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="Resource" id="Resource_fqcjm"]
+resource_local_to_scene = true
+script = ExtResource("4_1orwj")
+max_life = 60
+
+[sub_resource type="Resource" id="Resource_anfnl"]
+resource_local_to_scene = true
+script = ExtResource("5_v7c6v")
+max_speed = 90.0
+acceleration = 1.0
+friction = 0.5
+impulse_force = 0.0
+
+[sub_resource type="Resource" id="Resource_obeb7"]
+resource_local_to_scene = true
+script = ExtResource("4_1orwj")
+max_life = 65
+
+[sub_resource type="Resource" id="Resource_ojfwp"]
+resource_local_to_scene = true
+script = ExtResource("5_v7c6v")
+max_speed = 90.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[node name="Room" instance=ExtResource("1_43kv8")]
+
+[node name="TileMap" parent="." index="5"]
+layer_0/tile_data = PackedInt32Array(196611, 131072, 3, 131075, 131072, 1, 131074, 0, 1, 196610, 0, 3, 327682, 0, 1, 393218, 0, 3, 393219, 131072, 3, 327683, 131072, 1, 196614, 196608, 1, 262150, 196608, 2, 327686, 196608, 3, 196617, 196608, 1, 262153, 196608, 2, 327689, 196608, 3, 131084, 0, 1, 196620, 0, 3, 196621, 131072, 3, 131085, 131072, 1, 327692, 0, 1, 393228, 0, 3, 393229, 131072, 3, 327693, 131072, 1)
+
+[node name="BombEnemy" parent="Enemies" index="0" instance=ExtResource("2_5vhe4")]
+position = Vector2(535, 128)
+
+[node name="RedFly" parent="Enemies" index="1" instance=ExtResource("3_7u7tu")]
+position = Vector2(336, 232)
+character_stats = SubResource("Resource_3h8km")
+physics_stats = SubResource("Resource_wol4w")
+
+[node name="Charger" parent="Enemies" index="2" instance=ExtResource("6_r8ioo")]
+position = Vector2(813, 133)
+character_stats = SubResource("Resource_fqcjm")
+physics_stats = SubResource("Resource_anfnl")
+
+[node name="RedFly2" parent="Enemies" index="3" instance=ExtResource("3_7u7tu")]
+position = Vector2(551, 256)
+character_stats = SubResource("Resource_obeb7")
+physics_stats = SubResource("Resource_ojfwp")
+
+[node name="Chest" parent="." index="7" instance=ExtResource("3_rxhyj")]
+position = Vector2(503, 323)
+items = [ExtResource("3_u0lwx"), ExtResource("3_u0lwx")]
+
+[node name="HalfHeart" parent="." index="8" instance=ExtResource("9_i0ahe")]
+position = Vector2(829, 306)
+
+[node name="Barrel" parent="." index="9" instance=ExtResource("10_biuaq")]
+position = Vector2(716, 185)
+
+[node name="Barrel2" parent="." index="10" instance=ExtResource("10_biuaq")]
+position = Vector2(330, 141)

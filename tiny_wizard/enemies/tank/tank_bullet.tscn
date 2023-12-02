@@ -1,0 +1,61 @@
+[gd_scene load_steps=11 format=3 uid="uid://b7ddr4bgym3oc"]
+
+[ext_resource type="PackedScene" uid="uid://bqsaw7jghbxn4" path="res://top-down-shooter-core/bullets/bullet.tscn" id="1_ilbjs"]
+[ext_resource type="Texture2D" uid="uid://co0eavfges10f" path="res://tiny_wizard/assets/placeholder_art/enemies/tank/bullet.png" id="2_dojco"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/tank/tank_bullet.gd" id="2_ksrmf"]
+[ext_resource type="Texture2D" uid="uid://kvghhxbvc7dv" path="res://tiny_wizard/assets/placeholder_art/effects/explosion/explosion1.png" id="4_aewyv"]
+[ext_resource type="Texture2D" uid="uid://b0n1hftdu5qqw" path="res://tiny_wizard/assets/placeholder_art/effects/explosion/explosion2.png" id="5_7fktn"]
+[ext_resource type="Texture2D" uid="uid://bomdw2n7wfmdt" path="res://tiny_wizard/assets/placeholder_art/effects/explosion/explosion3.png" id="6_ukulh"]
+[ext_resource type="Texture2D" uid="uid://bvsjc223lw5ru" path="res://tiny_wizard/assets/placeholder_art/effects/explosion/explosion4.png" id="7_88suc"]
+[ext_resource type="Texture2D" uid="uid://bsqauc1fxct7h" path="res://tiny_wizard/assets/placeholder_art/effects/explosion/explosion5.png" id="8_rh8yc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6dj3o"]
+radius = 8.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rfjur"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_aewyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7fktn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ukulh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_88suc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rh8yc")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 15.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="Bullet" groups=["tank_bullet"] instance=ExtResource("1_ilbjs")]
+collision_mask = 67
+script = ExtResource("2_ksrmf")
+damage = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="0"]
+position = Vector2(-0.499999, 0)
+scale = Vector2(1.25, 1.5)
+texture = ExtResource("2_dojco")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CircleShape2D_6dj3o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="2"]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_rfjur")
+animation = &"new_animation"
+autoplay = "new_animation"

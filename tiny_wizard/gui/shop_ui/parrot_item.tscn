@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://bh2ncoogc6wbv"]
+
+[ext_resource type="PackedScene" uid="uid://b07scjppvjojd" path="res://tiny_wizard/gui/shop_ui/base_item.tscn" id="1_hfcxk"]
+[ext_resource type="Script" path="res://tiny_wizard/gui/shop_ui/parrot_item.gd" id="2_ye78s"]
+[ext_resource type="Texture2D" uid="uid://bm8v1dxy5e8g2" path="res://tiny_wizard/assets/placeholder_art/pets/parrot.png" id="3_jf15q"]
+
+[node name="ParrotItem" instance=ExtResource("1_hfcxk")]
+script = ExtResource("2_ye78s")
+coins_price = 1
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("3_jf15q")
+
+[node name="DescriptionFrame" parent="." index="1"]
+offset_left = -106.0
+offset_top = -147.0
+offset_right = 109.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(105, 35)
+
+[node name="Description" parent="DescriptionFrame" index="0"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 4.0
+offset_right = 201.0
+offset_bottom = 73.0
+text = "HEALS HALF HEART EVERY 10 SECONDS"
+
+[node name="Label" parent="TextureRect2" index="0"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 5.0
+offset_right = 49.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+vertical_alignment = 1

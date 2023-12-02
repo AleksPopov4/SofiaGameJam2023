@@ -1,0 +1,176 @@
+[gd_scene load_steps=20 format=3 uid="uid://ck4361mvcutn7"]
+
+[ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_f6h5e"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy_behavior.gd" id="2_2rshx"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_dyjvc"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_e1bku"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/bomb_enemy/visual.gd" id="4_qprx3"]
+[ext_resource type="PackedScene" uid="uid://bexmgl51u6bpv" path="res://top-down-shooter-core/weapons/melee_weapon.tscn" id="6_ak4lg"]
+[ext_resource type="PackedScene" uid="uid://blku8e2ns5olf" path="res://tiny_wizard/utils/Effects/explosion_anim.tscn" id="6_uao0u"]
+[ext_resource type="PackedScene" uid="uid://c2kovsf43127l" path="res://tiny_wizard/utils/Effects/yellow_fire_particles.tscn" id="7_sgr6y"]
+[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="8_bfxe0"]
+[ext_resource type="Texture2D" uid="uid://22oayhuhoniw" path="res://tiny_wizard/assets/placeholder_art/enemies/bomb/bomb_explode.png" id="10_16otb"]
+[ext_resource type="Texture2D" uid="uid://d4bkhc7i5d1t7" path="res://tiny_wizard/assets/placeholder_art/enemies/bomb/bomb_rotation.png" id="12_ipgbl"]
+
+[sub_resource type="Resource" id="Resource_ae67n"]
+script = ExtResource("2_dyjvc")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_w0ynj"]
+script = ExtResource("3_e1bku")
+max_speed = 500.0
+acceleration = 0.4
+friction = 0.0
+impulse_force = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_evroq"]
+radius = 17.0294
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jnv5u"]
+radius = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dbyf2"]
+radius = 20.0998
+
+[sub_resource type="Animation" id="Animation_ipx0d"]
+resource_name = "PrepareToExplode"
+length = 1.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("10_16otb")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Body:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.08, 0.08), Vector2(0.09, 0.09), Vector2(0.08, 0.08)]
+}
+
+[sub_resource type="Animation" id="Animation_uhtp4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Body:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_ipgbl")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visual/Body:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.08, 0.08)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_767fh"]
+_data = {
+"PrepareToExplode": SubResource("Animation_ipx0d"),
+"RESET": SubResource("Animation_uhtp4")
+}
+
+[node name="BombEnemy" instance=ExtResource("1_f6h5e")]
+process_mode = 4
+collision_layer = 0
+character_stats = SubResource("Resource_ae67n")
+physics_stats = SubResource("Resource_w0ynj")
+
+[node name="Visual" parent="." index="0"]
+unique_name_in_owner = true
+script = ExtResource("4_qprx3")
+
+[node name="Body" type="Sprite2D" parent="Visual" index="0"]
+unique_name_in_owner = true
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("12_ipgbl")
+
+[node name="ExplosionAnim" parent="Visual" index="1" instance=ExtResource("6_uao0u")]
+unique_name_in_owner = true
+scale = Vector2(0.8, 0.8)
+
+[node name="YellowFireParticles" parent="Visual" index="2" instance=ExtResource("7_sgr6y")]
+unique_name_in_owner = true
+position = Vector2(-34, -21)
+emitting = false
+
+[node name="MeleeWeapon" parent="Visual" index="3" instance=ExtResource("6_ak4lg")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+damage = 1.0
+
+[node name="MeleeCollision" type="CollisionShape2D" parent="Visual/MeleeWeapon" index="0"]
+unique_name_in_owner = true
+position = Vector2(2, 4)
+shape = SubResource("CircleShape2D_evroq")
+
+[node name="ExplosionArea" type="Area2D" parent="Visual" index="4"]
+collision_layer = 0
+collision_mask = 3
+
+[node name="ExplosionCollision" type="CollisionShape2D" parent="Visual/ExplosionArea" index="0"]
+unique_name_in_owner = true
+position = Vector2(2, 3)
+shape = SubResource("CircleShape2D_jnv5u")
+disabled = true
+
+[node name="Behavior" parent="." index="1"]
+script = ExtResource("2_2rshx")
+
+[node name="BounceTimer" type="Timer" parent="Behavior" index="0"]
+one_shot = true
+
+[node name="ExplodeTimer" type="Timer" parent="Behavior" index="1"]
+one_shot = true
+
+[node name="Label" type="Label" parent="Behavior" index="2"]
+offset_left = -6.0
+offset_top = -59.0
+offset_right = 35.0
+offset_bottom = -21.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_bfxe0")
+theme_override_font_sizes/font_size = 30
+
+[node name="WorldCollision" type="CollisionShape2D" parent="." index="2"]
+unique_name_in_owner = true
+position = Vector2(2, 3)
+shape = SubResource("CircleShape2D_dbyf2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3"]
+unique_name_in_owner = true
+libraries = {
+"": SubResource("AnimationLibrary_767fh")
+}
+
+[connection signal="animation_finished" from="Visual/ExplosionAnim" to="Behavior" method="_on_explosion_anim_animation_finished"]
+[connection signal="frame_changed" from="Visual/ExplosionAnim" to="Behavior" method="_on_explosion_anim_frame_changed"]
+[connection signal="body_entered" from="Visual/ExplosionArea" to="Behavior" method="_on_explosion_area_body_entered"]
+[connection signal="timeout" from="Behavior/BounceTimer" to="Behavior" method="_on_bounce_timer_timeout"]
+[connection signal="timeout" from="Behavior/ExplodeTimer" to="Behavior" method="_on_explode_timer_timeout"]

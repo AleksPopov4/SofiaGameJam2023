@@ -1,0 +1,81 @@
+[gd_scene load_steps=14 format=3 uid="uid://c5hydxk8d7a7u"]
+
+[ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_4j1fo"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/spike/Visual.gd" id="2_fxpxc"]
+[ext_resource type="PackedScene" uid="uid://bexmgl51u6bpv" path="res://top-down-shooter-core/weapons/melee_weapon.tscn" id="3_085dk"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/spike/Behavior.gd" id="3_fek7n"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_ij8c3"]
+[ext_resource type="Texture2D" uid="uid://c8y3xcqob3hqu" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/spikeBall1.png" id="3_quwwi"]
+[ext_resource type="Texture2D" uid="uid://cbwr056wr57ia" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/spikeBall_2.png" id="4_2d20t"]
+[ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="9_btqke"]
+[ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="10_8vid1"]
+
+[sub_resource type="Resource" id="Resource_h6dpg"]
+script = ExtResource("3_ij8c3")
+max_speed = 400.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hgyfq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_quwwi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2d20t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_upvg0"]
+radius = 31.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0p85a"]
+radius = 38.0
+
+[node name="Spike" groups=["enemy"] instance=ExtResource("1_4j1fo")]
+process_mode = 4
+collision_layer = 0
+collision_mask = 97
+physics_stats = SubResource("Resource_h6dpg")
+
+[node name="Visual" parent="." index="0"]
+script = ExtResource("2_fxpxc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
+scale = Vector2(0.45, 0.45)
+sprite_frames = SubResource("SpriteFrames_hgyfq")
+autoplay = "default"
+
+[node name="MeleeWeapon" parent="Visual" index="1" instance=ExtResource("3_085dk")]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+damage = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/MeleeWeapon" index="0"]
+shape = SubResource("CircleShape2D_upvg0")
+
+[node name="Behavior" parent="." index="1"]
+script = ExtResource("3_fek7n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3"]
+shape = SubResource("CircleShape2D_0p85a")
+
+[node name="ShowDamage" parent="." index="4" instance=ExtResource("9_btqke")]
+
+[node name="HealthBar" parent="." index="5" instance=ExtResource("10_8vid1")]
+offset_left = -48.0
+offset_top = -65.0
+offset_right = -48.0
+offset_bottom = -65.0
+scale = Vector2(0.5, 1)
+showHealthBar = false
+healthyColor = Color(0.741176, 0.839216, 0.956863, 1)
+cautionColor = Color(0.968627, 0.980392, 0.72549, 1)
+dangerColor = Color(0.835294, 0.372549, 0.282353, 1)
+maxHealth = 60

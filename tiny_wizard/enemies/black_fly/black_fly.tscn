@@ -1,0 +1,103 @@
+[gd_scene load_steps=18 format=3 uid="uid://cnoc26x8qgyyw"]
+
+[ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
+[ext_resource type="Texture2D" uid="uid://b4wg4fopevvqt" path="res://tiny_wizard/assets/placeholder_art/fly.png" id="2_blmnv"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/Visual.gd" id="2_w4t8f"]
+[ext_resource type="Texture2D" uid="uid://dl0qbyy8g7esj" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="3_m8u5l"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_x7s4q"]
+[ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="4_2ltao"]
+[ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="5_1n0ap"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/black_fly_behavior.gd" id="7_g1frr"]
+[ext_resource type="PackedScene" uid="uid://c81dr52jie1dv" path="res://tiny_wizard/enemies/red_fly/red_fly_weapon.tscn" id="7_g7bvv"]
+
+[sub_resource type="Resource" id="Resource_xpmbt"]
+resource_local_to_scene = true
+script = ExtResource("2_72r4n")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_a0bdi"]
+resource_local_to_scene = true
+script = ExtResource("3_x7s4q")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68rp0"]
+atlas = ExtResource("2_blmnv")
+region = Rect2(0, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpw2m"]
+atlas = ExtResource("2_blmnv")
+region = Rect2(60, 0, 60, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrf4e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68rp0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpw2m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bk4cl"]
+radius = 15.0923
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6gp4s"]
+radius = 23.5702
+
+[node name="BlackFly" groups=["enemy"] instance=ExtResource("1_5wxj1")]
+process_mode = 4
+y_sort_enabled = true
+scale = Vector2(0.6, 0.6)
+collision_layer = 0
+character_stats = SubResource("Resource_xpmbt")
+physics_stats = SubResource("Resource_a0bdi")
+metadata/color = "grey"
+
+[node name="HealthBar" parent="." index="0" instance=ExtResource("4_2ltao")]
+offset_left = -46.6667
+offset_top = -90.0
+offset_right = -46.6667
+offset_bottom = -90.0
+scale = Vector2(0.5, 1)
+showHealthBar = false
+healthyColor = Color(0.258824, 0.219608, 0.286275, 1)
+cautionColor = Color(0.701961, 0.701961, 0, 1)
+dangerColor = Color(0.705882, 0, 0, 1)
+maxHealth = 50
+
+[node name="ShowDamage" parent="." index="1" instance=ExtResource("5_1n0ap")]
+position = Vector2(0, -86.6667)
+
+[node name="Visual" parent="." index="2"]
+script = ExtResource("2_w4t8f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
+position = Vector2(0, -52)
+sprite_frames = SubResource("SpriteFrames_xrf4e")
+autoplay = "default"
+metadata/_edit_lock_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Visual" index="1"]
+modulate = Color(1, 1, 1, 0.384314)
+scale = Vector2(0.298658, 0.3)
+texture = ExtResource("3_m8u5l")
+
+[node name="MeleeWeapon" parent="Visual" index="2" instance=ExtResource("7_g7bvv")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/MeleeWeapon" index="0"]
+shape = SubResource("CircleShape2D_bk4cl")
+
+[node name="Behavior" parent="." index="3"]
+script = ExtResource("7_g1frr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4"]
+position = Vector2(0, -18.3333)
+shape = SubResource("CircleShape2D_6gp4s")

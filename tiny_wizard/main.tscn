@@ -1,0 +1,104 @@
+[gd_scene load_steps=20 format=3 uid="uid://cxl7rbtvsb5nc"]
+
+[ext_resource type="Script" path="res://tiny_wizard/tiny_wizard_main.gd" id="1_5rjdy"]
+[ext_resource type="PackedScene" uid="uid://bnuih6qfwgu2p" path="res://tiny_wizard/player/player_character.tscn" id="2_5wjcq"]
+[ext_resource type="PackedScene" uid="uid://clrh7n7dsc2nj" path="res://tiny_wizard/room/room_types/room_3.tscn" id="3_fw0kv"]
+[ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="3_rkala"]
+[ext_resource type="PackedScene" uid="uid://buq05y654f2am" path="res://tiny_wizard/room/room_types/room_4.tscn" id="4_dpuob"]
+[ext_resource type="PackedScene" uid="uid://7yddsgvc3t8j" path="res://tiny_wizard/room/room_types/room_8.tscn" id="5_p25wi"]
+[ext_resource type="PackedScene" uid="uid://bog1ldcsq4qxe" path="res://tiny_wizard/room/room_types/room_6.tscn" id="6_nh7qh"]
+[ext_resource type="PackedScene" uid="uid://cny2yyynrb4qo" path="res://tiny_wizard/room/room_types/room_5.tscn" id="7_mobuj"]
+[ext_resource type="PackedScene" uid="uid://bs2vw66dejdbp" path="res://tiny_wizard/room/room_types/room_7.tscn" id="8_076cv"]
+[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
+[ext_resource type="PackedScene" uid="uid://dbvt63dreirct" path="res://tiny_wizard/room/room_types/room_9.tscn" id="12_2njgv"]
+[ext_resource type="PackedScene" uid="uid://c45gqa1w6c20d" path="res://tiny_wizard/gui/gui.tscn" id="13_ucw2f"]
+[ext_resource type="PackedScene" uid="uid://cgssts2jpq55i" path="res://tiny_wizard/room/room_types/room_with_bomb_enemy.tscn" id="13_unw7v"]
+[ext_resource type="PackedScene" uid="uid://d01c1dqufo578" path="res://tiny_wizard/room/room_types/room_1.tscn" id="14_cw4nu"]
+[ext_resource type="PackedScene" uid="uid://dg2gx0mjrnpu3" path="res://tiny_wizard/room/room_types/room_chest.tscn" id="14_ioby5"]
+[ext_resource type="Resource" uid="uid://bpvgw7v25bbsx" path="res://tiny_wizard/player/inventory/inventory.tres" id="14_ui8tp"]
+[ext_resource type="PackedScene" uid="uid://ynvigkewd6wy" path="res://tiny_wizard/utils/screen_shake/screen_shake.tscn" id="15_3pcn1"]
+[ext_resource type="PackedScene" uid="uid://2v0721jcyyyw" path="res://tiny_wizard/room/room_types/room_health.tscn" id="15_gkfu8"]
+[ext_resource type="PackedScene" uid="uid://c70wougnmqni2" path="res://tiny_wizard/room/room_types/room_2.tscn" id="16_mqrf6"]
+
+[node name="TinyWizardDemo" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_5rjdy")
+metadata/_edit_vertical_guides_ = [0.0]
+
+[node name="Character" parent="." instance=ExtResource("2_5wjcq")]
+z_index = -1
+position = Vector2(524, 377)
+gui_path = NodePath("../Camera2D/GUI")
+
+[node name="Rooms" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Room" parent="Rooms" instance=ExtResource("3_fw0kv")]
+position = Vector2(2048, -400)
+
+[node name="Room2" parent="Rooms" instance=ExtResource("4_dpuob")]
+position = Vector2(1024, 1400)
+
+[node name="Room3" parent="Rooms" instance=ExtResource("5_p25wi")]
+position = Vector2(2048, 800)
+
+[node name="Room4" parent="Rooms" instance=ExtResource("6_nh7qh")]
+position = Vector2(2048, 200)
+
+[node name="Room_1_-1" parent="Rooms" instance=ExtResource("7_mobuj")]
+position = Vector2(1024, -400)
+
+[node name="Room6" parent="Rooms" instance=ExtResource("8_076cv")]
+position = Vector2(1024, 2000)
+
+[node name="Room_0_0" parent="Rooms" instance=ExtResource("3_rkala")]
+hide_down_door = true
+hide_left_door = true
+hide_up_door = true
+
+[node name="Label" type="Label" parent="Rooms/Room_0_0"]
+z_index = -1
+offset_left = 323.0
+offset_top = 202.0
+offset_right = 697.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(0.0352941, 0.0313726, 0.113725, 1)
+theme_override_fonts/font = ExtResource("10_qsbj3")
+theme_override_font_sizes/font_size = 40
+text = "WASD TO MOVE
+ARROW KEYS TO SHOOT
+DEFEAT THE BOSS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Room_1_0" parent="Rooms" instance=ExtResource("14_cw4nu")]
+position = Vector2(1024, 200)
+hide_right_door = true
+
+[node name="Room_1_1" parent="Rooms" instance=ExtResource("16_mqrf6")]
+position = Vector2(1024, 800)
+hide_right_door = true
+hide_down_door = true
+hide_left_door = true
+
+[node name="Room5" parent="Rooms" instance=ExtResource("12_2njgv")]
+position = Vector2(-1024, 200)
+
+[node name="Room7" parent="Rooms" instance=ExtResource("13_unw7v")]
+position = Vector2(0, 800)
+
+[node name="Room_chest" parent="Rooms" instance=ExtResource("14_ioby5")]
+position = Vector2(0, 1400)
+
+[node name="Room_health" parent="Rooms" instance=ExtResource("15_gkfu8")]
+position = Vector2(2048, 1400)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="GUI" parent="Camera2D" instance=ExtResource("13_ucw2f")]
+inventory = ExtResource("14_ui8tp")
+
+[node name="ScreenShake" parent="Camera2D" instance=ExtResource("15_3pcn1")]
+
+[connection signal="shoot" from="Character" to="Character/Visual/DistanceWeapon" method="shoot"]

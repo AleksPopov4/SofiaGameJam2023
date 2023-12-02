@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://doatvfk86uab3"]
+
+[ext_resource type="Script" path="res://tiny_wizard/pets/base_pet.gd" id="1_u260o"]
+[ext_resource type="Texture2D" uid="uid://kemhp4crt82p" path="res://tiny_wizard/assets/placeholder_art/items/shield_half.png" id="2_l62v4"]
+
+[node name="Pet" type="RemoteTransform2D"]
+scale = Vector2(0.6, 0.6)
+remote_path = NodePath("Visual")
+script = ExtResource("1_u260o")
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("2_l62v4")

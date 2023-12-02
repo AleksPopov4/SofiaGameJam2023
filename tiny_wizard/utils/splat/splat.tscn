@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ryr7lfhyw44h"]
+
+[ext_resource type="Script" path="res://tiny_wizard/utils/splat/splat.gd" id="1_2uqqq"]
+[ext_resource type="Texture2D" uid="uid://bbo150enj0eta" path="res://tiny_wizard/assets/placeholder_art/objects/splats/splat1.png" id="1_xoe8u"]
+
+[node name="Splat" type="Sprite2D"]
+z_index = -2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_xoe8u")
+script = ExtResource("1_2uqqq")

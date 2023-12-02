@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://ueascka14r3n"]
+
+[ext_resource type="PackedScene" uid="uid://doatvfk86uab3" path="res://tiny_wizard/pets/base_pet.tscn" id="1_xfcje"]
+[ext_resource type="Texture2D" uid="uid://dmwqrra3c3jco" path="res://tiny_wizard/assets/placeholder_art/pets/bear.png" id="2_iqxa6"]
+[ext_resource type="PackedScene" uid="uid://cxcbxk4sfwy5r" path="res://tiny_wizard/pets/weapons/melee_attack.tscn" id="3_s8b11"]
+
+[sub_resource type="Animation" id="Animation_xe28o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+
+[sub_resource type="Animation" id="Animation_blpr2"]
+resource_name = "attack"
+length = 0.5
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 0.287175, 1),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(0.5, 0.5), Vector2(0.3, 0.3)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e17sx"]
+_data = {
+"RESET": SubResource("Animation_xe28o"),
+"attack": SubResource("Animation_blpr2")
+}
+
+[node name="Bear" instance=ExtResource("1_xfcje")]
+
+[node name="Visual" parent="." index="0"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_iqxa6")
+
+[node name="Area2D" parent="." index="1" instance=ExtResource("3_s8b11")]
+monitoring = false
+monitorable = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+libraries = {
+"": SubResource("AnimationLibrary_e17sx")
+}

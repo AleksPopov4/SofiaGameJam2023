@@ -1,0 +1,116 @@
+[gd_scene load_steps=20 format=3 uid="uid://8gachgsj3jdx"]
+
+[ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/Visual.gd" id="2_w4t8f"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_acbgk"]
+[ext_resource type="Texture2D" uid="uid://dl0qbyy8g7esj" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="3_m8u5l"]
+[ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="4_ds4sq"]
+[ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="5_jwkyl"]
+[ext_resource type="Texture2D" uid="uid://qpm436kknh8" path="res://tiny_wizard/assets/placeholder_art/red_fly.png" id="5_sbtwb"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/red_fly/red_fly_behavior.gd" id="7_a27uj"]
+[ext_resource type="PackedScene" uid="uid://c81dr52jie1dv" path="res://tiny_wizard/enemies/red_fly/red_fly_weapon.tscn" id="7_g7bvv"]
+[ext_resource type="PackedScene" uid="uid://cbx5e1m0wvfyn" path="res://top-down-shooter-core/character/behavior/behavior_modules/player_detector.tscn" id="8_8aefy"]
+
+[sub_resource type="Resource" id="Resource_l4q4c"]
+resource_local_to_scene = true
+script = ExtResource("2_72r4n")
+max_life = 65
+
+[sub_resource type="Resource" id="Resource_d044m"]
+resource_local_to_scene = true
+script = ExtResource("3_acbgk")
+max_speed = 90.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g200e"]
+atlas = ExtResource("5_sbtwb")
+region = Rect2(0, 0, 60, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrmuw"]
+atlas = ExtResource("5_sbtwb")
+region = Rect2(60, 0, 60, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_63q4l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g200e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrmuw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bk4cl"]
+radius = 15.0923
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qgtul"]
+radius = 253.333
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6gp4s"]
+radius = 21.7307
+
+[node name="RedFly" groups=["enemy"] instance=ExtResource("1_5wxj1")]
+process_mode = 4
+y_sort_enabled = true
+scale = Vector2(0.6, 0.6)
+disable_mode = 1
+collision_layer = 0
+character_stats = SubResource("Resource_l4q4c")
+physics_stats = SubResource("Resource_d044m")
+metadata/color = "red"
+
+[node name="HealthBar" parent="." index="0" instance=ExtResource("4_ds4sq")]
+offset_left = -48.3333
+offset_top = -86.6667
+offset_right = -48.3333
+offset_bottom = -86.6667
+scale = Vector2(0.5, 1)
+showHealthBar = false
+healthyColor = Color(0.470588, 0.517647, 0.12549, 1)
+dangerColor = Color(0.94902, 0.152941, 0.411765, 1)
+maxHealth = 65
+
+[node name="ShowDamage" parent="." index="1" instance=ExtResource("5_jwkyl")]
+position = Vector2(1.66667, -78.3333)
+
+[node name="Visual" parent="." index="2"]
+script = ExtResource("2_w4t8f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
+position = Vector2(0, -52)
+sprite_frames = SubResource("SpriteFrames_63q4l")
+autoplay = "default"
+metadata/_edit_lock_ = true
+
+[node name="Shadow" type="Sprite2D" parent="Visual" index="1"]
+modulate = Color(1, 1, 1, 0.384314)
+scale = Vector2(0.298658, 0.3)
+texture = ExtResource("3_m8u5l")
+
+[node name="MeleeWeapon" parent="Visual" index="2" instance=ExtResource("7_g7bvv")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/MeleeWeapon" index="0"]
+position = Vector2(0, -8.33333)
+shape = SubResource("CircleShape2D_bk4cl")
+
+[node name="Behavior" parent="." index="3"]
+visible = false
+script = ExtResource("7_a27uj")
+
+[node name="PlayerDetector" parent="Behavior" index="0" instance=ExtResource("8_8aefy")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Behavior/PlayerDetector" index="0"]
+modulate = Color(0.52549, 1, 0.333333, 0.282353)
+z_index = -1
+shape = SubResource("CircleShape2D_qgtul")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4"]
+position = Vector2(0, -18.3333)
+shape = SubResource("CircleShape2D_6gp4s")

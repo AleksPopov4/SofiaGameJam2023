@@ -1,0 +1,58 @@
+[gd_scene load_steps=13 format=3 uid="uid://dg2gx0mjrnpu3"]
+
+[ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_xp4hw"]
+[ext_resource type="PackedScene" uid="uid://bmfwc23xttnu0" path="res://tiny_wizard/items/violet_arrow/poison_arrow.tscn" id="2_xiyib"]
+[ext_resource type="PackedScene" uid="uid://437audp01bpu" path="res://tiny_wizard/enemies/tank/tank.tscn" id="2_yasbv"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_kj7ei"]
+[ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="4_du8we"]
+[ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="5_i8egt"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="6_ljk10"]
+[ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="8_rmofv"]
+
+[sub_resource type="Resource" id="Resource_1xqac"]
+script = ExtResource("3_kj7ei")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_84gyd"]
+script = ExtResource("3_kj7ei")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_t7532"]
+resource_local_to_scene = true
+script = ExtResource("3_kj7ei")
+max_life = 60
+
+[sub_resource type="Resource" id="Resource_6flpa"]
+resource_local_to_scene = true
+script = ExtResource("6_ljk10")
+max_speed = 90.0
+acceleration = 1.0
+friction = 0.5
+impulse_force = 0.0
+
+[node name="Room_chest" instance=ExtResource("1_xp4hw")]
+
+[node name="Tank" parent="Enemies" index="0" instance=ExtResource("2_yasbv")]
+position = Vector2(734, 291)
+character_stats = SubResource("Resource_1xqac")
+
+[node name="Tank2" parent="Enemies" index="1" instance=ExtResource("2_yasbv")]
+position = Vector2(283, 281)
+character_stats = SubResource("Resource_84gyd")
+
+[node name="BombEnemy" parent="Enemies" index="2" instance=ExtResource("4_du8we")]
+position = Vector2(491, 339)
+
+[node name="Charger" parent="Enemies" index="3" instance=ExtResource("5_i8egt")]
+position = Vector2(347, 413)
+character_stats = SubResource("Resource_t7532")
+physics_stats = SubResource("Resource_6flpa")
+
+[node name="PoisonArrow" parent="." index="7" instance=ExtResource("2_xiyib")]
+position = Vector2(510, 473)
+
+[node name="Barrel" parent="." index="8" instance=ExtResource("8_rmofv")]
+position = Vector2(319, 173)
+
+[node name="Barrel2" parent="." index="9" instance=ExtResource("8_rmofv")]
+position = Vector2(666, 419)

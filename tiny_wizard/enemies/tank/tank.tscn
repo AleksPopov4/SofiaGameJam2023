@@ -1,0 +1,125 @@
+[gd_scene load_steps=20 format=3 uid="uid://437audp01bpu"]
+
+[ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_3jfth"]
+[ext_resource type="Texture2D" uid="uid://6hokmonicndm" path="res://tiny_wizard/assets/placeholder_art/enemies/tank/tank_body.png" id="2_lf0mg"]
+[ext_resource type="Texture2D" uid="uid://dskrdxnylq0rm" path="res://tiny_wizard/assets/placeholder_art/enemies/tank/tank_turret.png" id="3_05j0p"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_w50yx"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/tank/Visual.gd" id="4_1h0dc"]
+[ext_resource type="Script" path="res://tiny_wizard/enemies/tank/Behavior.gd" id="4_gjo07"]
+[ext_resource type="PackedScene" uid="uid://cop8ouksmiyov" path="res://top-down-shooter-core/weapons/distance_weapon.tscn" id="7_02yer"]
+[ext_resource type="Texture2D" uid="uid://btacxaulvxops" path="res://tiny_wizard/assets/placeholder_art/effects/explosion2/explosionSmoke1.png" id="7_qluoe"]
+[ext_resource type="Texture2D" uid="uid://v285re8x1ldf" path="res://tiny_wizard/assets/placeholder_art/effects/explosion2/explosionSmoke2.png" id="8_gsc1c"]
+[ext_resource type="PackedScene" uid="uid://b7ddr4bgym3oc" path="res://tiny_wizard/enemies/tank/tank_bullet.tscn" id="9_t8x0f"]
+[ext_resource type="Texture2D" uid="uid://chwwbi24cr0y" path="res://tiny_wizard/assets/placeholder_art/effects/explosion2/explosionSmoke3.png" id="9_uv1pc"]
+[ext_resource type="Texture2D" uid="uid://c6ofki8dd4j7g" path="res://tiny_wizard/assets/placeholder_art/effects/explosion2/explosionSmoke4.png" id="10_a3p4i"]
+[ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="10_yiaif"]
+[ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="11_odrxv"]
+[ext_resource type="Texture2D" uid="uid://4b2x6teoi0kl" path="res://tiny_wizard/assets/placeholder_art/effects/explosion2/explosionSmoke5.png" id="11_prifa"]
+
+[sub_resource type="Resource" id="Resource_lur6r"]
+script = ExtResource("3_w50yx")
+max_speed = 0.0
+acceleration = 0.0
+friction = 0.0
+impulse_force = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nnrh5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_qluoe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gsc1c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_uv1pc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_a3p4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_prifa")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ghs3"]
+radius = 646.523
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2c5o"]
+size = Vector2(56, 64)
+
+[node name="Tank" groups=["enemy"] instance=ExtResource("1_3jfth")]
+process_mode = 4
+collision_layer = 8
+collision_mask = 0
+physics_stats = SubResource("Resource_lur6r")
+rotate_body_towards = 1
+
+[node name="Visual" parent="." index="0"]
+script = ExtResource("4_1h0dc")
+
+[node name="Body" type="Sprite2D" parent="Visual" index="0"]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_lf0mg")
+
+[node name="Turret" type="Sprite2D" parent="Visual" index="1"]
+unique_name_in_owner = true
+position = Vector2(0, 3)
+texture = ExtResource("3_05j0p")
+offset = Vector2(0, 20)
+
+[node name="Marker2D" type="Marker2D" parent="Visual/Turret" index="0"]
+position = Vector2(0, 48.3333)
+
+[node name="PositionMarker" type="Marker2D" parent="Visual/Turret" index="1"]
+position = Vector2(0, 63.3333)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual/Turret" index="2"]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, 35)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_nnrh5")
+offset = Vector2(0, 22)
+
+[node name="Area2D" type="Area2D" parent="Visual" index="2"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/Area2D" index="0"]
+visible = false
+shape = SubResource("CircleShape2D_1ghs3")
+
+[node name="Behavior" parent="." index="1"]
+position = Vector2(2, -32)
+script = ExtResource("4_gjo07")
+
+[node name="DistanceWeapon" parent="Behavior" index="0" instance=ExtResource("7_02yer")]
+unique_name_in_owner = true
+position = Vector2(-2, 32)
+shoot_delay = 2.0
+bullet_scene = ExtResource("9_t8x0f")
+holder_character = NodePath("../../Visual/Turret/Marker2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="2"]
+position = Vector2(-1, 6)
+shape = SubResource("RectangleShape2D_d2c5o")
+
+[node name="ShowDamage" parent="." index="4" instance=ExtResource("10_yiaif")]
+
+[node name="HealthBar" parent="." index="5" instance=ExtResource("11_odrxv")]
+offset_left = -47.0
+offset_top = -58.0
+offset_right = -47.0
+offset_bottom = -58.0
+scale = Vector2(0.5, 1)
+showHealthBar = false
+
+[connection signal="animation_finished" from="Visual/Turret/AnimatedSprite2D" to="Behavior" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Visual/Area2D" to="Behavior" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Visual/Area2D" to="Behavior" method="_on_area_2d_body_exited"]

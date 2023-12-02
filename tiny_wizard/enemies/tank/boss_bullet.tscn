@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8lwpy3l3hiaj"]
+
+[ext_resource type="PackedScene" uid="uid://b7ddr4bgym3oc" path="res://tiny_wizard/enemies/tank/tank_bullet.tscn" id="1_83yjv"]
+[ext_resource type="Texture2D" uid="uid://bm74ijsnd5ag4" path="res://tiny_wizard/assets/placeholder_art/enemies/boss/bullet.png" id="2_a34yi"]
+
+[node name="BossBullet" instance=ExtResource("1_83yjv")]
+max_bounce = 2
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_a34yi")

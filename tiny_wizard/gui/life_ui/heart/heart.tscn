@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckqbrq7vu32pe"]
+
+[ext_resource type="Texture2D" uid="uid://c5b6k74yltf5" path="res://tiny_wizard/assets/placeholder_art/gui/heart.png" id="1_6088r"]
+[ext_resource type="Script" path="res://tiny_wizard/gui/life_ui/heart/heart.gd" id="2_ki61j"]
+
+[node name="Heart" type="TextureRect"]
+offset_right = 35.0
+offset_bottom = 226.0
+texture = ExtResource("1_6088r")
+stretch_mode = 3
+script = ExtResource("2_ki61j")

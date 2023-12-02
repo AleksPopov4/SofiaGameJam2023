@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3 uid="uid://bicmr4efloojq"]
+
+[ext_resource type="Script" path="res://tiny_wizard/interactable_objects/barrels/Barrel.gd" id="1_bdu8a"]
+[ext_resource type="Texture2D" uid="uid://bl2euf11bn8vp" path="res://tiny_wizard/assets/placeholder_art/objects/barrel.png" id="1_va8ir"]
+[ext_resource type="PackedScene" uid="uid://blku8e2ns5olf" path="res://tiny_wizard/utils/Effects/explosion_anim.tscn" id="2_0olys"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_77gl0"]
+radius = 28.0
+height = 64.0
+
+[sub_resource type="Animation" id="Animation_rvveq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.12, 0.12)]
+}
+
+[sub_resource type="Animation" id="Animation_41kqu"]
+resource_name = "prepareExplosion"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.678431, 0.00784314, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.12, 0.12), Vector2(0.13, 0.13)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fs0eg"]
+_data = {
+"RESET": SubResource("Animation_rvveq"),
+"prepareExplosion": SubResource("Animation_41kqu")
+}
+
+[node name="Barrel" type="StaticBody2D"]
+z_index = -1
+position = Vector2(0, 1)
+collision_mask = 0
+script = ExtResource("1_bdu8a")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("1_va8ir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_77gl0")
+
+[node name="ExplosionAnim" parent="." instance=ExtResource("2_0olys")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_fs0eg")
+}
+
+[connection signal="animation_finished" from="ExplosionAnim" to="." method="_on_explosion_anim_animation_finished"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

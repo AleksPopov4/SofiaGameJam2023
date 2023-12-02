@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvrq23lxfb16u"]
+
+[ext_resource type="Script" path="res://tiny_wizard/utils/poison_behavior/poison_behaviour.gd" id="1_mgeai"]
+
+[node name="PoisonBehaviour" type="Node"]
+script = ExtResource("1_mgeai")
+
+[node name="StopPoison" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="StopPoison" to="." method="_on_stop_poison_timeout"]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmfwc23xttnu0"]
+
+[ext_resource type="PackedScene" uid="uid://btijy130wqauo" path="res://tiny_wizard/items/violet_arrow/violet_arrow.tscn" id="1_dmixj"]
+[ext_resource type="Resource" uid="uid://ccmqjhid75dfd" path="res://tiny_wizard/items/violet_arrow/poison_arrow.tres" id="2_wema2"]
+
+[node name="PoisonArrow" instance=ExtResource("1_dmixj")]
+item = ExtResource("2_wema2")
+
+[node name="Item" parent="RigidBody2D" index="1"]
+modulate = Color(0.00784314, 1, 0, 1)

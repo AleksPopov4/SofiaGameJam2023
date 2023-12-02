@@ -1,0 +1,52 @@
+[gd_scene load_steps=11 format=3 uid="uid://bs2vw66dejdbp"]
+
+[ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
+[ext_resource type="PackedScene" uid="uid://d3lttbxggaaem" path="res://tiny_wizard/enemies/tank/boss_tank.tscn" id="2_srcg3"]
+[ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="3_6wkg3"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_bk2rq"]
+[ext_resource type="PackedScene" uid="uid://437audp01bpu" path="res://tiny_wizard/enemies/tank/tank.tscn" id="5_ymigk"]
+
+[sub_resource type="Resource" id="Resource_txd0e"]
+script = ExtResource("3_bk2rq")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_dyfkn"]
+script = ExtResource("3_bk2rq")
+max_life = 60
+
+[sub_resource type="Resource" id="Resource_rludd"]
+script = ExtResource("3_bk2rq")
+max_life = 60
+
+[sub_resource type="Resource" id="Resource_3uroj"]
+script = ExtResource("3_bk2rq")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_ccikl"]
+script = ExtResource("3_bk2rq")
+max_life = 100
+
+[node name="Room" instance=ExtResource("1_43kv8")]
+
+[node name="TileMap" parent="." index="5"]
+layer_0/tile_data = PackedInt32Array(393230, 262144, 1, 131074, 262144, 1, 131084, 262144, 1, 458756, 262144, 1, 458762, 262144, 1)
+
+[node name="BossTank" parent="Enemies" index="0" instance=ExtResource("2_srcg3")]
+position = Vector2(516, 275)
+character_stats = SubResource("Resource_txd0e")
+
+[node name="Spike" parent="Enemies" index="1" instance=ExtResource("3_6wkg3")]
+position = Vector2(237, 275)
+character_stats = SubResource("Resource_dyfkn")
+
+[node name="Spike2" parent="Enemies" index="2" instance=ExtResource("3_6wkg3")]
+position = Vector2(752, 276)
+character_stats = SubResource("Resource_rludd")
+
+[node name="Tank" parent="Enemies" index="3" instance=ExtResource("5_ymigk")]
+position = Vector2(272, 406)
+character_stats = SubResource("Resource_3uroj")
+
+[node name="Tank2" parent="Enemies" index="4" instance=ExtResource("5_ymigk")]
+position = Vector2(682, 403)
+character_stats = SubResource("Resource_ccikl")

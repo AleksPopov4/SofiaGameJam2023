@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnu3uc2bdrejm"]
+
+[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="1_omxb4"]
+
+[node name="DamageLabel" type="Label"]
+z_index = 5
+offset_right = 57.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("1_omxb4")
+theme_override_font_sizes/font_size = 30
+text = "1"

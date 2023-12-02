@@ -8,7 +8,7 @@ func _ready():
 	for room in $Rooms.get_children():
 		room.door_entered.connect(self.move_camera)
 		
-		var room_pos = Vector2i((room.global_position - Vector2(0,200)) / room.ROOM_SIZE)
+		var room_pos = Vector2i((room.global_position - Vector2(0,0)) / room.ROOM_SIZE)
 		rooms[room_pos] = room
 		room.room_pos = room_pos
 		

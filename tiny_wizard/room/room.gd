@@ -5,7 +5,7 @@ extends Node2D
 enum Direction {RIGHT, DOWN, LEFT, UP}
 enum Status {UNEXPLORED, EXPLORED}
 
-const ROOM_SIZE = Vector2(1024,600)
+const ROOM_SIZE = Vector2(1024,800)
 
 const OPEN_DOORS = [
 	preload("res://tiny_wizard/assets/placeholder_art/doors/right_door.png"),

@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://822a6wpvbn3a"]
+
+[ext_resource type="PackedScene" uid="uid://bnuih6qfwgu2p" path="res://tiny_wizard/player/player_character.tscn" id="1_xro3v"]
+[ext_resource type="PackedScene" uid="uid://c45gqa1w6c20d" path="res://tiny_wizard/gui/gui.tscn" id="2_p2f83"]
+[ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="2_vmikd"]
+[ext_resource type="Resource" uid="uid://bpvgw7v25bbsx" path="res://tiny_wizard/player/inventory/inventory.tres" id="3_66cu0"]
+[ext_resource type="PackedScene" uid="uid://ynvigkewd6wy" path="res://tiny_wizard/utils/screen_shake/screen_shake.tscn" id="4_jwgbp"]
+
+[node name="Node" type="Node2D"]
+
+[node name="Character" parent="." instance=ExtResource("1_xro3v")]
+position = Vector2(314, 360)
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="Room" parent="Rooms" instance=ExtResource("2_vmikd")]
+
+[node name="Room2" parent="Rooms" instance=ExtResource("2_vmikd")]
+position = Vector2(0, 800)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="GUI" parent="Camera2D" instance=ExtResource("2_p2f83")]
+visible = false
+inventory = ExtResource("3_66cu0")
+
+[node name="ScreenShake" parent="Camera2D" instance=ExtResource("4_jwgbp")]

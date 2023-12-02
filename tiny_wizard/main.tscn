@@ -53,7 +53,7 @@ position = Vector2(2048, 800)
 position = Vector2(2048, 200)
 
 [node name="Room_1_-1" parent="Rooms" instance=ExtResource("7_mobuj")]
-position = Vector2(1024, -400)
+position = Vector2(1024, -800)
 
 [node name="Room6" parent="Rooms" instance=ExtResource("8_076cv")]
 position = Vector2(1024, 2000)
@@ -64,6 +64,32 @@ hide_left_door = true
 hide_up_door = true
 
 [node name="Label" type="Label" parent="Rooms/Room_0_0"]
+visible = false
+z_index = -1
+offset_left = 283.0
+offset_top = 233.0
+offset_right = 746.0
+offset_bottom = 395.0
+theme_override_colors/font_color = Color(0.0352941, 0.0313726, 0.113725, 1)
+theme_override_fonts/font = ExtResource("10_qsbj3")
+theme_override_font_sizes/font_size = 40
+text = "WASD TO MOVE
+
+ARROW KEYS TO SHOOT
+
+DEFEAT THE BOSS!"
+label_settings = SubResource("LabelSettings_u3mlp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Room_0_1" parent="Rooms" instance=ExtResource("3_rkala")]
+position = Vector2(0, -800)
+hide_down_door = true
+hide_left_door = true
+hide_up_door = true
+
+[node name="Label" type="Label" parent="Rooms/Room_0_1"]
+visible = false
 z_index = -1
 offset_left = 283.0
 offset_top = 233.0
@@ -82,7 +108,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Room_1_0" parent="Rooms" instance=ExtResource("14_cw4nu")]
-position = Vector2(1024, 200)
+position = Vector2(1024, 0)
 hide_right_door = true
 
 [node name="Room_1_1" parent="Rooms" instance=ExtResource("16_mqrf6")]
@@ -91,14 +117,8 @@ hide_right_door = true
 hide_down_door = true
 hide_left_door = true
 
-[node name="Room_1_2" parent="Rooms" instance=ExtResource("16_mqrf6")]
-position = Vector2(0, -400)
-hide_right_door = true
-hide_down_door = true
-hide_left_door = true
-
 [node name="Room5" parent="Rooms" instance=ExtResource("12_2njgv")]
-position = Vector2(-1024, 200)
+position = Vector2(-1024, 0)
 
 [node name="Room7" parent="Rooms" instance=ExtResource("13_unw7v")]
 position = Vector2(0, 800)
@@ -113,6 +133,7 @@ position = Vector2(2048, 1400)
 anchor_mode = 0
 
 [node name="GUI" parent="Camera2D" instance=ExtResource("13_ucw2f")]
+visible = false
 inventory = ExtResource("14_ui8tp")
 
 [node name="ScreenShake" parent="Camera2D" instance=ExtResource("15_3pcn1")]

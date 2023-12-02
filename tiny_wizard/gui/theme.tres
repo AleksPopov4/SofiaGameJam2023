@@ -1,7 +1,7 @@
 [gd_resource type="Theme" load_steps=19 format=3 uid="uid://b14oormuouyfx"]
 
-[ext_resource type="Texture2D" uid="uid://cboiflq633gaf" path="res://tiny_wizard/assets/sprites/ui.png" id="1_qs50c"]
-[ext_resource type="FontFile" uid="uid://eimwl2mms2es" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="2_1hofr"]
+[ext_resource type="Texture2D" uid="uid://mdn3cklix81b" path="res://tiny_wizard/assets/sprites/ui.png" id="1_qs50c"]
+[ext_resource type="FontFile" uid="uid://dyeduvh53aw4a" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="2_1hofr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nch4u"]
 content_margin_left = 4.0

@@ -1,8 +1,7 @@
-[gd_scene load_steps=18 format=3 uid="uid://cnoc26x8qgyyw"]
+[gd_scene load_steps=24 format=3 uid="uid://cnoc26x8qgyyw"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
-[ext_resource type="Texture2D" uid="uid://b8n1bccxqpfur" path="res://tiny_wizard/assets/placeholder_art/fly.png" id="2_blmnv"]
 [ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/Visual.gd" id="2_w4t8f"]
 [ext_resource type="Texture2D" uid="uid://boi0uhjm0bygt" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="3_m8u5l"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_x7s4q"]
@@ -10,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="5_1n0ap"]
 [ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/black_fly_behavior.gd" id="7_g1frr"]
 [ext_resource type="PackedScene" uid="uid://c81dr52jie1dv" path="res://tiny_wizard/enemies/red_fly/red_fly_weapon.tscn" id="7_g7bvv"]
+[ext_resource type="Texture2D" uid="uid://ciqvebdbig4pf" path="res://tiny_wizard/assets/art/drones/Scan.png" id="7_x2sdq"]
 
 [sub_resource type="Resource" id="Resource_xpmbt"]
 resource_local_to_scene = true
@@ -24,22 +24,64 @@ acceleration = 0.4
 friction = 0.1
 impulse_force = 500.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_68rp0"]
-atlas = ExtResource("2_blmnv")
-region = Rect2(0, 0, 60, 60)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mv3a"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hpw2m"]
-atlas = ExtResource("2_blmnv")
-region = Rect2(60, 0, 60, 60)
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hd2h"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1myoy"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0402y"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygwf6"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne6pf"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqi6f"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_koudy"]
+atlas = ExtResource("7_x2sdq")
+region = Rect2(336, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrf4e"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_68rp0")
+"texture": SubResource("AtlasTexture_0mv3a")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hpw2m")
+"texture": SubResource("AtlasTexture_3hd2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1myoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0402y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ygwf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ne6pf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqi6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_koudy")
 }],
 "loop": true,
 "name": &"default",
@@ -63,9 +105,9 @@ metadata/color = "grey"
 
 [node name="HealthBar" parent="." index="0" instance=ExtResource("4_2ltao")]
 offset_left = -46.6667
-offset_top = -90.0
+offset_top = -126.667
 offset_right = -46.6667
-offset_bottom = -90.0
+offset_bottom = -126.667
 scale = Vector2(0.5, 1)
 showHealthBar = false
 healthyColor = Color(0.258824, 0.219608, 0.286275, 1)
@@ -80,24 +122,26 @@ position = Vector2(0, -86.6667)
 script = ExtResource("2_w4t8f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
-position = Vector2(0, -52)
+position = Vector2(0, -60)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_xrf4e")
 autoplay = "default"
 metadata/_edit_lock_ = true
 
 [node name="Shadow" type="Sprite2D" parent="Visual" index="1"]
 modulate = Color(1, 1, 1, 0.384314)
-scale = Vector2(0.298658, 0.3)
+scale = Vector2(0.6, 0.602)
 texture = ExtResource("3_m8u5l")
 
 [node name="MeleeWeapon" parent="Visual" index="2" instance=ExtResource("7_g7bvv")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/MeleeWeapon" index="0"]
+position = Vector2(0, -55)
 shape = SubResource("CircleShape2D_bk4cl")
 
 [node name="Behavior" parent="." index="3"]
 script = ExtResource("7_g1frr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4"]
-position = Vector2(0, -18.3333)
+position = Vector2(0, -41.6666)
 shape = SubResource("CircleShape2D_6gp4s")

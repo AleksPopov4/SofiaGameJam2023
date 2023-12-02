@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bicmr4efloojq"]
 
 [ext_resource type="Script" path="res://tiny_wizard/interactable_objects/barrels/Barrel.gd" id="1_bdu8a"]
-[ext_resource type="Texture2D" uid="uid://bl2euf11bn8vp" path="res://tiny_wizard/assets/placeholder_art/objects/barrel.png" id="1_va8ir"]
+[ext_resource type="Texture2D" uid="uid://bilgdobx7hc2o" path="res://tiny_wizard/assets/placeholder_art/objects/barrel.png" id="1_va8ir"]
 [ext_resource type="PackedScene" uid="uid://blku8e2ns5olf" path="res://tiny_wizard/utils/Effects/explosion_anim.tscn" id="2_0olys"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_77gl0"]

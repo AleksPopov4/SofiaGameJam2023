@@ -12,6 +12,7 @@ func _ready():
 	get_tree().paused = true
 
 func set_defeat():
+	$AudioStreamPlayer.play()
 	%TitleLabel.text = "Defeat"
 	%DescriptionLabel.text = "Humanity lost!"
 

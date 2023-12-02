@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://b63bewfwc5ihq"]
+[gd_scene load_steps=7 format=3 uid="uid://b63bewfwc5ihq"]
 
 [ext_resource type="Script" path="res://tiny_wizard/gui/end_screen.gd" id="1_v57ue"]
+[ext_resource type="AudioStream" uid="uid://5scip3rnt2sb" path="res://tiny_wizard/assets/SOUNDS/player/DEAD_2.wav" id="2_5x30b"]
 
 [sub_resource type="Animation" id="Animation_abngk"]
 length = 0.001
@@ -135,6 +136,9 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_5x30b")
 
 [connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer2/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/VBoxContainer2/QuitButton" to="." method="_on_quit_button_pressed"]

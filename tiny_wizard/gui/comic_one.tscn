@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://bbmxey0vgk041"]
+
+[ext_resource type="PackedScene" uid="uid://bmewgmmmf4p2w" path="res://tiny_wizard/gui/dialogue.tscn" id="1_1nna4"]
+[ext_resource type="Texture2D" uid="uid://c74tkinnw0j6a" path="res://tiny_wizard/assets/art/comic/Intro_1.png" id="1_po0i6"]
+[ext_resource type="Script" path="res://tiny_wizard/gui/comic_one.gd" id="1_tlgwe"]
+[ext_resource type="Texture2D" uid="uid://yf6yfgskddb0" path="res://tiny_wizard/assets/art/comic/Intro_2.png" id="4_6r2x3"]
+[ext_resource type="Texture2D" uid="uid://8jdm12vj41xg" path="res://tiny_wizard/assets/art/comic/Intro_3.png" id="5_oxcde"]
+
+[node name="Comic" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 187.0
+offset_right = 4.0
+offset_bottom = 187.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tlgwe")
+
+[node name="First" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="First"]
+offset_left = -42.0
+offset_top = -191.0
+offset_right = 1738.0
+offset_bottom = 319.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_po0i6")
+
+[node name="Dialogue" parent="First" instance=ExtResource("1_1nna4")]
+
+[node name="Second" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Second"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -6.0
+offset_top = 109.0
+offset_right = 963.0
+offset_bottom = 466.0
+texture = ExtResource("4_6r2x3")
+
+[node name="Dialogue" parent="Second" instance=ExtResource("1_1nna4")]
+position = Vector2(0, 428)
+
+[node name="Third" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Third"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -13.0
+offset_top = 321.0
+offset_right = 983.0
+offset_bottom = 699.0
+texture = ExtResource("5_oxcde")
+
+[node name="Dialogue" parent="Third" instance=ExtResource("1_1nna4")]
+position = Vector2(1, 533)
+
+[connection signal="message_end" from="First/Dialogue" to="." method="_on_dialogue_message_end"]
+[connection signal="message_end" from="Second/Dialogue" to="." method="_on_dialogue_message_end_2"]
+[connection signal="message_end" from="Third/Dialogue" to="." method="_on_dialogue_message_end_2"]

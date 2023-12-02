@@ -4,6 +4,7 @@ var _speed = 400
 var _prepare_to_explode = false
 var _explosion_radius : int = 100
 var velocity = get_parent().velocity
+var explosion_circle = 0.0
 @export var explosion_damage :int = 2
 
 func _ready():
@@ -11,6 +12,7 @@ func _ready():
 	
 	_speed = randi_range(400, 450)
 	_explosion_radius = randi_range(170, 220)
+
 #	$ExplodeTimer.wait_time = randi_range(2, 3)
 	$ExplodeTimer.wait_time = 2
 	$BounceTimer.wait_time = randi_range(5, 6)
@@ -23,10 +25,14 @@ func _ready():
 
 func _draw():
 	if _prepare_to_explode:
-		draw_circle(Vector2.ZERO, _explosion_radius, Color(255, 0, 0, 0.3))
+		explosion_circle += 1.5
+		explosion_circle = clamp(explosion_circle, 0.0, _explosion_radius)
+		draw_circle(Vector2.ZERO, explosion_circle, Color(255, 0, 0, 0.3))
+	
 
 func _physics_process(delta):
 	if _prepare_to_explode:
+		queue_redraw()
 		$Label.text = str(int($ExplodeTimer.time_left) + 1)
 	else:
 		%Body.rotate(0.5)

@@ -9,8 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bog1ldcsq4qxe" path="res://tiny_wizard/room/room_types/room_6.tscn" id="6_nh7qh"]
 [ext_resource type="PackedScene" uid="uid://cny2yyynrb4qo" path="res://tiny_wizard/room/room_types/room_5.tscn" id="7_mobuj"]
 [ext_resource type="PackedScene" uid="uid://bs2vw66dejdbp" path="res://tiny_wizard/room/room_types/room_7.tscn" id="8_076cv"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
-[ext_resource type="FontFile" uid="uid://eimwl2mms2es" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="11_urlpb"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
+[ext_resource type="FontFile" uid="uid://dyeduvh53aw4a" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="11_urlpb"]
 [ext_resource type="PackedScene" uid="uid://dbvt63dreirct" path="res://tiny_wizard/room/room_types/room_9.tscn" id="12_2njgv"]
 [ext_resource type="PackedScene" uid="uid://c45gqa1w6c20d" path="res://tiny_wizard/gui/gui.tscn" id="13_ucw2f"]
 [ext_resource type="PackedScene" uid="uid://cgssts2jpq55i" path="res://tiny_wizard/room/room_types/room_with_bomb_enemy.tscn" id="13_unw7v"]
@@ -41,22 +41,22 @@ gui_path = NodePath("../Camera2D/GUI")
 y_sort_enabled = true
 
 [node name="Room" parent="Rooms" instance=ExtResource("3_fw0kv")]
-position = Vector2(2048, -400)
+position = Vector2(2048, -800)
 
 [node name="Room2" parent="Rooms" instance=ExtResource("4_dpuob")]
-position = Vector2(1024, 1400)
+position = Vector2(1024, 1600)
 
 [node name="Room3" parent="Rooms" instance=ExtResource("5_p25wi")]
 position = Vector2(2048, 800)
 
 [node name="Room4" parent="Rooms" instance=ExtResource("6_nh7qh")]
-position = Vector2(2048, 200)
+position = Vector2(2048, 0)
 
 [node name="Room_1_-1" parent="Rooms" instance=ExtResource("7_mobuj")]
 position = Vector2(1024, -800)
 
 [node name="Room6" parent="Rooms" instance=ExtResource("8_076cv")]
-position = Vector2(1024, 2000)
+position = Vector2(1024, 2400)
 
 [node name="Room_0_0" parent="Rooms" instance=ExtResource("3_rkala")]
 hide_down_door = true
@@ -124,10 +124,10 @@ position = Vector2(-1024, 0)
 position = Vector2(0, 800)
 
 [node name="Room_chest" parent="Rooms" instance=ExtResource("14_ioby5")]
-position = Vector2(0, 1400)
+position = Vector2(0, 1600)
 
 [node name="Room_health" parent="Rooms" instance=ExtResource("15_gkfu8")]
-position = Vector2(2048, 1400)
+position = Vector2(2048, 1600)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 0

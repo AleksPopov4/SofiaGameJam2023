@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://bexmgl51u6bpv" path="res://top-down-shooter-core/weapons/melee_weapon.tscn" id="6_ak4lg"]
 [ext_resource type="PackedScene" uid="uid://blku8e2ns5olf" path="res://tiny_wizard/utils/Effects/explosion_anim.tscn" id="6_uao0u"]
 [ext_resource type="PackedScene" uid="uid://c2kovsf43127l" path="res://tiny_wizard/utils/Effects/yellow_fire_particles.tscn" id="7_sgr6y"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="8_bfxe0"]
-[ext_resource type="Texture2D" uid="uid://22oayhuhoniw" path="res://tiny_wizard/assets/placeholder_art/enemies/bomb/bomb_explode.png" id="10_16otb"]
-[ext_resource type="Texture2D" uid="uid://d4bkhc7i5d1t7" path="res://tiny_wizard/assets/placeholder_art/enemies/bomb/bomb_rotation.png" id="12_ipgbl"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="8_bfxe0"]
+[ext_resource type="Texture2D" uid="uid://uidwmu3ucvnu" path="res://tiny_wizard/assets/placeholder_art/enemies/bomb/bomb_explode.png" id="10_16otb"]
+[ext_resource type="Texture2D" uid="uid://dp0utdoqxsdq2" path="res://tiny_wizard/assets/placeholder_art/enemies/bomb/bomb_rotation.png" id="12_ipgbl"]
 
 [sub_resource type="Resource" id="Resource_ae67n"]
 script = ExtResource("2_dyjvc")

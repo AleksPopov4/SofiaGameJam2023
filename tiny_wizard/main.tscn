@@ -20,9 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://ynvigkewd6wy" path="res://tiny_wizard/utils/screen_shake/screen_shake.tscn" id="15_3pcn1"]
 [ext_resource type="PackedScene" uid="uid://2v0721jcyyyw" path="res://tiny_wizard/room/room_types/room_health.tscn" id="15_gkfu8"]
 [ext_resource type="PackedScene" uid="uid://c70wougnmqni2" path="res://tiny_wizard/room/room_types/room_2.tscn" id="16_mqrf6"]
-[ext_resource type="AudioStream" uid="uid://bdf44c6ne0b5s" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_1.wav" id="21_rndcn"]
-[ext_resource type="AudioStream" uid="uid://demiusswv7frs" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_2.wav" id="22_w5mud"]
-[ext_resource type="AudioStream" uid="uid://bllbwk4sa8kfo" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_3.wav" id="23_fbd7b"]
+[ext_resource type="AudioStream" uid="uid://b1bdkl70v4eln" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_1.wav" id="21_rndcn"]
+[ext_resource type="AudioStream" uid="uid://bcy3m356rn46d" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_2.wav" id="22_w5mud"]
+[ext_resource type="AudioStream" uid="uid://ceavflh4ifek1" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_3.wav" id="23_fbd7b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u3mlp"]
 font = ExtResource("11_urlpb")

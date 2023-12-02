@@ -22,41 +22,44 @@ script = ExtResource("1_tlgwe")
 [node name="First" type="Node2D" parent="."]
 
 [node name="TextureRect" type="TextureRect" parent="First"]
-offset_left = -42.0
-offset_top = -191.0
-offset_right = 1738.0
-offset_bottom = 319.0
-scale = Vector2(0.6, 0.6)
+offset_left = -5.0
+offset_top = -185.0
+offset_right = 1775.0
+offset_bottom = 325.0
+scale = Vector2(0.575, 0.57)
 texture = ExtResource("1_po0i6")
 
 [node name="Dialogue" parent="First" instance=ExtResource("1_1nna4")]
+position = Vector2(-5, -98)
 
 [node name="Second" type="Node2D" parent="."]
 
 [node name="TextureRect" type="TextureRect" parent="Second"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -6.0
-offset_top = 109.0
-offset_right = 963.0
-offset_bottom = 466.0
+offset_left = -3.0
+offset_top = 107.0
+offset_right = 966.0
+offset_bottom = 464.0
+scale = Vector2(1.06, 0.75)
 texture = ExtResource("4_6r2x3")
 
 [node name="Dialogue" parent="Second" instance=ExtResource("1_1nna4")]
-position = Vector2(0, 428)
+position = Vector2(-5, 178)
 
 [node name="Third" type="Node2D" parent="."]
 
 [node name="TextureRect" type="TextureRect" parent="Third"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -13.0
-offset_top = 321.0
-offset_right = 983.0
-offset_bottom = 699.0
+offset_left = -5.0
+offset_top = 363.0
+offset_right = 991.0
+offset_bottom = 741.0
+scale = Vector2(1.027, 0.66)
 texture = ExtResource("5_oxcde")
 
 [node name="Dialogue" parent="Third" instance=ExtResource("1_1nna4")]
-position = Vector2(1, 533)
+position = Vector2(3, 427)
 
 [connection signal="message_end" from="First/Dialogue" to="." method="_on_dialogue_message_end"]
 [connection signal="message_end" from="Second/Dialogue" to="." method="_on_dialogue_message_end_2"]
-[connection signal="message_end" from="Third/Dialogue" to="." method="_on_dialogue_message_end_2"]
+[connection signal="message_end" from="Third/Dialogue" to="." method="_on_dialogue_message_end_3"]

@@ -1,10 +1,8 @@
-[gd_scene load_steps=17 format=3 uid="uid://bog1ldcsq4qxe"]
+[gd_scene load_steps=15 format=3 uid="uid://bog1ldcsq4qxe"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
 [ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="2_5vhe4"]
 [ext_resource type="PackedScene" uid="uid://8gachgsj3jdx" path="res://tiny_wizard/enemies/red_fly/red_fly.tscn" id="3_7u7tu"]
-[ext_resource type="PackedScene" uid="uid://bu83qkq8qqvg6" path="res://tiny_wizard/interactable_objects/chests/chest.tscn" id="3_rxhyj"]
-[ext_resource type="Resource" uid="uid://6d63alr8jx35" path="res://tiny_wizard/items/coin/coin.tres" id="3_u0lwx"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="4_1orwj"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="5_v7c6v"]
 [ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="6_r8ioo"]
@@ -73,15 +71,11 @@ position = Vector2(551, 256)
 character_stats = SubResource("Resource_obeb7")
 physics_stats = SubResource("Resource_ojfwp")
 
-[node name="Chest" parent="." index="7" instance=ExtResource("3_rxhyj")]
-position = Vector2(503, 323)
-items = [ExtResource("3_u0lwx"), ExtResource("3_u0lwx")]
-
-[node name="HalfHeart" parent="." index="8" instance=ExtResource("9_i0ahe")]
+[node name="HalfHeart" parent="." index="7" instance=ExtResource("9_i0ahe")]
 position = Vector2(829, 306)
 
-[node name="Barrel" parent="." index="9" instance=ExtResource("10_biuaq")]
+[node name="Barrel" parent="." index="8" instance=ExtResource("10_biuaq")]
 position = Vector2(716, 185)
 
-[node name="Barrel2" parent="." index="10" instance=ExtResource("10_biuaq")]
+[node name="Barrel2" parent="." index="9" instance=ExtResource("10_biuaq")]
 position = Vector2(330, 141)

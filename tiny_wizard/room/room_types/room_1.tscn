@@ -105,8 +105,5 @@ physics_stats = SubResource("Resource_s16om")
 position = Vector2(774, 290)
 metadata/_edit_lock_ = true
 
-[node name="Barrel2" parent="." index="8" instance=ExtResource("4_p2p1n")]
-position = Vector2(897, 141)
-
-[node name="Barrel3" parent="." index="9" instance=ExtResource("4_p2p1n")]
-position = Vector2(891, 443)
+[node name="Barrel3" parent="." index="8" instance=ExtResource("4_p2p1n")]
+position = Vector2(827, 544)

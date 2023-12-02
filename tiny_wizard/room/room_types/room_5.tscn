@@ -1,12 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://cny2yyynrb4qo"]
+[gd_scene load_steps=13 format=3 uid="uid://cny2yyynrb4qo"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
 [ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="2_kkm1m"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_mcrv6"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="4_6fi25"]
 [ext_resource type="PackedScene" uid="uid://btijy130wqauo" path="res://tiny_wizard/items/violet_arrow/violet_arrow.tscn" id="5_1tjdu"]
-[ext_resource type="PackedScene" uid="uid://bu83qkq8qqvg6" path="res://tiny_wizard/interactable_objects/chests/chest.tscn" id="6_g15w7"]
-[ext_resource type="Resource" uid="uid://6d63alr8jx35" path="res://tiny_wizard/items/coin/coin.tres" id="7_1njb3"]
 [ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="8_1wcbl"]
 
 [sub_resource type="Resource" id="Resource_d3xyn"]
@@ -71,9 +69,5 @@ physics_stats = SubResource("Resource_8jlds")
 [node name="VioletArrow" parent="." index="7" instance=ExtResource("5_1tjdu")]
 position = Vector2(514, 145)
 
-[node name="Chest" parent="." index="8" instance=ExtResource("6_g15w7")]
-position = Vector2(260, 151)
-items = [ExtResource("7_1njb3"), ExtResource("7_1njb3")]
-
-[node name="HalfHeart" parent="." index="9" instance=ExtResource("8_1wcbl")]
+[node name="HalfHeart" parent="." index="8" instance=ExtResource("8_1wcbl")]
 position = Vector2(798, 137)

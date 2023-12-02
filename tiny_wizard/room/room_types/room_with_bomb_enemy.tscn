@@ -1,10 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://cgssts2jpq55i"]
+[gd_scene load_steps=4 format=3 uid="uid://cgssts2jpq55i"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_vm07o"]
 [ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="2_0qc8x"]
 [ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="3_xi3qc"]
-[ext_resource type="PackedScene" uid="uid://bu83qkq8qqvg6" path="res://tiny_wizard/interactable_objects/chests/chest.tscn" id="5_0sicf"]
-[ext_resource type="Resource" uid="uid://6d63alr8jx35" path="res://tiny_wizard/items/coin/coin.tres" id="6_6munu"]
 
 [node name="RoomWithbombs" instance=ExtResource("1_vm07o")]
 
@@ -34,7 +32,3 @@ position = Vector2(699, 305)
 
 [node name="Barrel3" parent="." index="8" instance=ExtResource("3_xi3qc")]
 position = Vector2(351, 298)
-
-[node name="Chest" parent="." index="9" instance=ExtResource("5_0sicf")]
-position = Vector2(276, 485)
-items = [ExtResource("6_6munu"), ExtResource("6_6munu"), ExtResource("6_6munu"), ExtResource("6_6munu")]

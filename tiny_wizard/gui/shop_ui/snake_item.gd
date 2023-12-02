@@ -1,6 +1,6 @@
 extends Shop
 
-@onready var DRONE_SCENE = preload("res://tiny_wizard/pets/snake.tscn")
+@onready var DRONE_SCENE = preload("res://tiny_wizard/pets/drone.tscn")
 
 func ItemBought():
 	var drone = DRONE_SCENE.instantiate()

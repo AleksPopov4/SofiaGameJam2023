@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://cnoc26x8qgyyw"]
+[gd_scene load_steps=26 format=3 uid="uid://cnoc26x8qgyyw"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/black_fly_behavior.gd" id="7_g1frr"]
 [ext_resource type="PackedScene" uid="uid://c81dr52jie1dv" path="res://tiny_wizard/enemies/red_fly/red_fly_weapon.tscn" id="7_g7bvv"]
 [ext_resource type="Texture2D" uid="uid://ciqvebdbig4pf" path="res://tiny_wizard/assets/art/drones/Scan.png" id="7_x2sdq"]
+[ext_resource type="Texture2D" uid="uid://bdna2ppob3rfk" path="res://tiny_wizard/assets/art/drones/Idle.png" id="9_0hyt2"]
 
 [sub_resource type="Resource" id="Resource_xpmbt"]
 resource_local_to_scene = true
@@ -94,11 +95,15 @@ radius = 15.0923
 [sub_resource type="CircleShape2D" id="CircleShape2D_6gp4s"]
 radius = 23.5702
 
-[node name="BlackFly" groups=["enemy"] instance=ExtResource("1_5wxj1")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ohs36"]
+radius = 170.008
+
+[node name="EnemyDrone" groups=["enemy"] instance=ExtResource("1_5wxj1")]
 process_mode = 4
 y_sort_enabled = true
 scale = Vector2(0.6, 0.6)
-collision_layer = 0
+collision_layer = 8
+collision_mask = 9
 character_stats = SubResource("Resource_xpmbt")
 physics_stats = SubResource("Resource_a0bdi")
 metadata/color = "grey"
@@ -122,18 +127,26 @@ position = Vector2(0, -86.6667)
 script = ExtResource("2_w4t8f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
+visible = false
 position = Vector2(0, -60)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_xrf4e")
 autoplay = "default"
 metadata/_edit_lock_ = true
 
-[node name="Shadow" type="Sprite2D" parent="Visual" index="1"]
+[node name="Sprite2D" type="Sprite2D" parent="Visual" index="1"]
+position = Vector2(0, -53.3333)
+scale = Vector2(4, 4)
+texture = ExtResource("9_0hyt2")
+region_enabled = true
+region_rect = Rect2(48, 0, 48, 48)
+
+[node name="Shadow" type="Sprite2D" parent="Visual" index="2"]
 modulate = Color(1, 1, 1, 0.384314)
 scale = Vector2(0.6, 0.602)
 texture = ExtResource("3_m8u5l")
 
-[node name="MeleeWeapon" parent="Visual" index="2" instance=ExtResource("7_g7bvv")]
+[node name="MeleeWeapon" parent="Visual" index="3" instance=ExtResource("7_g7bvv")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/MeleeWeapon" index="0"]
 position = Vector2(0, -55)
@@ -145,3 +158,22 @@ script = ExtResource("7_g1frr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4"]
 position = Vector2(0, -41.6666)
 shape = SubResource("CircleShape2D_6gp4s")
+
+[node name="Area2D" type="Area2D" parent="." index="6"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+position = Vector2(0, -38.3333)
+shape = SubResource("CircleShape2D_ohs36")
+
+[node name="Label" type="Label" parent="." index="7"]
+visible = false
+offset_left = -85.0
+offset_top = -146.667
+offset_right = 101.0
+offset_bottom = -130.667
+text = "PRESS 'E' TO HACK"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

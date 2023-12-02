@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://de3l1l1odllgl"]
 
-[ext_resource type="Texture2D" uid="uid://dikkcc1jb2n72" path="res://tiny_wizard/assets/art/stage_01.png" id="2_8ygp7"]
+[ext_resource type="Texture2D" uid="uid://cvaxnmh7x6ow0" path="res://tiny_wizard/assets/art/stage_01B.png" id="2_bt6kp"]
 [ext_resource type="Texture2D" uid="uid://cniqjfq26fmrb" path="res://tiny_wizard/assets/placeholder_art/doors/down_door.png" id="2_e7uf5"]
 [ext_resource type="Script" path="res://tiny_wizard/room/room.gd" id="2_xgkvw"]
 [ext_resource type="Texture2D" uid="uid://i0brkvtwh2k6" path="res://tiny_wizard/assets/placeholder_art/doors/left_door.png" id="3_0mrgv"]
@@ -226,7 +226,7 @@ script = ExtResource("2_xgkvw")
 
 [node name="RoomWalls" type="Sprite2D" parent="."]
 z_index = -3
-texture = ExtResource("2_8ygp7")
+texture = ExtResource("2_bt6kp")
 centered = false
 
 [node name="DownDoor" type="Sprite2D" parent="RoomWalls"]

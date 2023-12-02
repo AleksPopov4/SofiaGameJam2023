@@ -1,10 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://dbvt63dreirct"]
+[gd_scene load_steps=9 format=3 uid="uid://dbvt63dreirct"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
 [ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="3_14fun"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_ycsgk"]
-[ext_resource type="PackedScene" uid="uid://bu83qkq8qqvg6" path="res://tiny_wizard/interactable_objects/chests/chest.tscn" id="4_q683y"]
-[ext_resource type="Resource" uid="uid://6d63alr8jx35" path="res://tiny_wizard/items/coin/coin.tres" id="5_j3jt2"]
 
 [sub_resource type="Resource" id="Resource_qu6xa"]
 script = ExtResource("3_ycsgk")
@@ -50,7 +48,3 @@ character_stats = SubResource("Resource_e38ju")
 [node name="Spike5" parent="Enemies" index="4" instance=ExtResource("3_14fun")]
 position = Vector2(520, 300)
 character_stats = SubResource("Resource_svgbx")
-
-[node name="Chest" parent="." index="7" instance=ExtResource("4_q683y")]
-position = Vector2(128, 156)
-items = [ExtResource("5_j3jt2"), ExtResource("5_j3jt2"), ExtResource("5_j3jt2"), ExtResource("5_j3jt2"), ExtResource("5_j3jt2")]

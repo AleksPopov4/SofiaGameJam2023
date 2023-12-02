@@ -13,7 +13,7 @@ func _ready():
 
 func set_defeat():
 	%TitleLabel.text = "Defeat"
-	%DescriptionLabel.text = "You lost!"
+	%DescriptionLabel.text = "Humanity lost!"
 
 
 func _on_restart_button_pressed():

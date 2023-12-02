@@ -77,22 +77,22 @@ impulse_force = 500.0
 layer_0/tile_data = PackedInt32Array(327685, 0, 0, 131077, 0, 0)
 
 [node name="BlackFly" parent="Enemies" index="0" instance=ExtResource("7_5ujl4")]
-position = Vector2(763, 380)
+position = Vector2(515, 432)
 character_stats = SubResource("Resource_yloqm")
 physics_stats = SubResource("Resource_6453l")
 
 [node name="BlackFly2" parent="Enemies" index="1" instance=ExtResource("7_5ujl4")]
-position = Vector2(759, 229)
+position = Vector2(298, 237)
 character_stats = SubResource("Resource_wn5vi")
 physics_stats = SubResource("Resource_vg3c0")
 
 [node name="BlackFly3" parent="Enemies" index="2" instance=ExtResource("7_5ujl4")]
-position = Vector2(840, 305)
+position = Vector2(783, 148)
 character_stats = SubResource("Resource_jdsks")
 physics_stats = SubResource("Resource_v85ja")
 
 [node name="BlackFly4" parent="Enemies" index="3" instance=ExtResource("7_5ujl4")]
-position = Vector2(821, 241)
+position = Vector2(625, 232)
 character_stats = SubResource("Resource_c3r0d")
 physics_stats = SubResource("Resource_6sh7p")
 
@@ -103,6 +103,7 @@ physics_stats = SubResource("Resource_s16om")
 
 [node name="Barrel" parent="." index="7" instance=ExtResource("4_p2p1n")]
 position = Vector2(774, 290)
+metadata/_edit_lock_ = true
 
 [node name="Barrel2" parent="." index="8" instance=ExtResource("4_p2p1n")]
 position = Vector2(897, 141)

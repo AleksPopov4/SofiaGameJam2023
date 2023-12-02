@@ -2,8 +2,8 @@ extends QuiverCharacterBehavior
 
 
 const SPEED = .6
-const CHANGE_DIRECTION_TIME = 1.0
-var _t := randf()*CHANGE_DIRECTION_TIME
+const CHANGE_DIRECTION_TIME = 5.0
+var _t := 0.2
 
 func _process(delta):	
 	_t -= delta

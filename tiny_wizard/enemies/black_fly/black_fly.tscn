@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
-[ext_resource type="Texture2D" uid="uid://b4wg4fopevvqt" path="res://tiny_wizard/assets/placeholder_art/fly.png" id="2_blmnv"]
+[ext_resource type="Texture2D" uid="uid://b8n1bccxqpfur" path="res://tiny_wizard/assets/placeholder_art/fly.png" id="2_blmnv"]
 [ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/Visual.gd" id="2_w4t8f"]
-[ext_resource type="Texture2D" uid="uid://dl0qbyy8g7esj" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="3_m8u5l"]
+[ext_resource type="Texture2D" uid="uid://boi0uhjm0bygt" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="3_m8u5l"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_x7s4q"]
 [ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="4_2ltao"]
 [ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="5_1n0ap"]

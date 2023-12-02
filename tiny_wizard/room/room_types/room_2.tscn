@@ -1,12 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://c70wougnmqni2"]
+[gd_scene load_steps=5 format=3 uid="uid://c70wougnmqni2"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
 [ext_resource type="PackedScene" uid="uid://cg2l5b3ctrjne" path="res://tiny_wizard/gui/shop_ui/snake_item.tscn" id="2_b1cjs"]
-[ext_resource type="PackedScene" uid="uid://ddyut0g0ps6tk" path="res://tiny_wizard/gui/shop_ui/bear_item.tscn" id="3_legjy"]
-[ext_resource type="PackedScene" uid="uid://bh2ncoogc6wbv" path="res://tiny_wizard/gui/shop_ui/parrot_item.tscn" id="4_cj6um"]
 [ext_resource type="FontFile" uid="uid://ks61emycwouj" path="res://tiny_wizard/assets/fonts/NationalCartoon.ttf" id="5_3c3bn"]
 [ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="6_pbyag"]
-[ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="7_sg3ta"]
 
 [node name="Room" instance=ExtResource("1_o627n")]
 
@@ -14,17 +11,9 @@
 position = Vector2(8, 25)
 
 [node name="SnakeItem" parent="." index="7" instance=ExtResource("2_b1cjs")]
-position = Vector2(350, 300)
+position = Vector2(510, 300)
 
-[node name="BearItem" parent="." index="8" instance=ExtResource("3_legjy")]
-position = Vector2(520, 300)
-coins_price = 4
-
-[node name="ParrotItem" parent="." index="9" instance=ExtResource("4_cj6um")]
-position = Vector2(680, 300)
-coins_price = 5
-
-[node name="Label" type="Label" parent="." index="10"]
+[node name="Label" type="Label" parent="." index="8"]
 z_index = -1
 offset_left = 379.0
 offset_top = 145.0
@@ -35,7 +24,7 @@ theme_override_fonts/font = ExtResource("5_3c3bn")
 theme_override_font_sizes/font_size = 100
 text = "SHOP"
 
-[node name="Label2" type="Label" parent="." index="11"]
+[node name="Label2" type="Label" parent="." index="9"]
 offset_left = 428.0
 offset_top = 385.0
 offset_right = 608.0
@@ -44,9 +33,3 @@ theme_override_colors/font_color = Color(0.658824, 0.658824, 0.658824, 1)
 theme_override_fonts/font = ExtResource("6_pbyag")
 theme_override_font_sizes/font_size = 25
 text = "PRESS \"F\" TO BUY"
-
-[node name="HalfHeart" parent="." index="12" instance=ExtResource("7_sg3ta")]
-position = Vector2(164, 175)
-
-[node name="HalfHeart2" parent="." index="13" instance=ExtResource("7_sg3ta")]
-position = Vector2(844, 183)

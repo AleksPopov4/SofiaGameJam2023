@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bog1ldcsq4qxe" path="res://tiny_wizard/room/room_types/room_6.tscn" id="6_nh7qh"]
 [ext_resource type="PackedScene" uid="uid://cny2yyynrb4qo" path="res://tiny_wizard/room/room_types/room_5.tscn" id="7_mobuj"]
 [ext_resource type="PackedScene" uid="uid://bs2vw66dejdbp" path="res://tiny_wizard/room/room_types/room_7.tscn" id="8_076cv"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
 [ext_resource type="PackedScene" uid="uid://dbvt63dreirct" path="res://tiny_wizard/room/room_types/room_9.tscn" id="12_2njgv"]
 [ext_resource type="PackedScene" uid="uid://c45gqa1w6c20d" path="res://tiny_wizard/gui/gui.tscn" id="13_ucw2f"]
 [ext_resource type="PackedScene" uid="uid://cgssts2jpq55i" path="res://tiny_wizard/room/room_types/room_with_bomb_enemy.tscn" id="13_unw7v"]
@@ -81,6 +81,29 @@ hide_right_door = true
 hide_down_door = true
 hide_left_door = true
 
+[node name="Room_1_2" parent="Rooms" instance=ExtResource("16_mqrf6")]
+position = Vector2(0, -400)
+hide_right_door = true
+hide_down_door = true
+hide_left_door = true
+
+[node name="SnakeItem" parent="Rooms/Room_1_2" index="7"]
+position = Vector2(513, 300)
+
+[node name="BearItem" parent="Rooms/Room_1_2" index="8"]
+process_mode = 4
+visible = false
+
+[node name="ParrotItem" parent="Rooms/Room_1_2" index="9"]
+process_mode = 4
+visible = false
+
+[node name="HalfHeart" parent="Rooms/Room_1_2" index="12"]
+visible = false
+
+[node name="HalfHeart2" parent="Rooms/Room_1_2" index="13"]
+visible = false
+
 [node name="Room5" parent="Rooms" instance=ExtResource("12_2njgv")]
 position = Vector2(-1024, 200)
 
@@ -102,3 +125,5 @@ inventory = ExtResource("14_ui8tp")
 [node name="ScreenShake" parent="Camera2D" instance=ExtResource("15_3pcn1")]
 
 [connection signal="shoot" from="Character" to="Character/Visual/DistanceWeapon" method="shoot"]
+
+[editable path="Rooms/Room_1_2"]

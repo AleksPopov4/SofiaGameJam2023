@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://cjddeedqbs43"]
 
 [ext_resource type="Script" path="res://tiny_wizard/gui/pop_up.gd" id="1_7lai3"]
-[ext_resource type="Texture2D" uid="uid://7jyjcbfiwckt" path="res://tiny_wizard/assets/placeholder_art/gui/room_light.png" id="1_51qok"]
-[ext_resource type="Texture2D" uid="uid://d1yue3yc8mo63" path="res://tiny_wizard/assets/placeholder_art/gui/room_dark.png" id="2_1wbp2"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="2_gkdln"]
+[ext_resource type="Texture2D" uid="uid://ebvt8s2nwoiv" path="res://tiny_wizard/assets/placeholder_art/gui/room_light.png" id="1_51qok"]
+[ext_resource type="Texture2D" uid="uid://7ijqhwnuqxil" path="res://tiny_wizard/assets/placeholder_art/gui/room_dark.png" id="2_1wbp2"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="2_gkdln"]
 
 [node name="PopUp" type="Control"]
 layout_mode = 3

@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://ueascka14r3n"]
 
 [ext_resource type="PackedScene" uid="uid://doatvfk86uab3" path="res://tiny_wizard/pets/base_pet.tscn" id="1_xfcje"]
-[ext_resource type="Texture2D" uid="uid://dmwqrra3c3jco" path="res://tiny_wizard/assets/placeholder_art/pets/bear.png" id="2_iqxa6"]
+[ext_resource type="Texture2D" uid="uid://dgqcupwyllr0d" path="res://tiny_wizard/assets/placeholder_art/pets/bear.png" id="2_iqxa6"]
 [ext_resource type="PackedScene" uid="uid://cxcbxk4sfwy5r" path="res://tiny_wizard/pets/weapons/melee_attack.tscn" id="3_s8b11"]
 
 [sub_resource type="Animation" id="Animation_xe28o"]

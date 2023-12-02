@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cjddeedqbs43" path="res://tiny_wizard/gui/pop_up.tscn" id="1_1ilm3"]
 [ext_resource type="Script" path="res://tiny_wizard/gui/winner.gd" id="1_6dpje"]
-[ext_resource type="Texture2D" uid="uid://bqujprs0eplos" path="res://tiny_wizard/assets/placeholder_art/gui/box.png" id="1_smo3t"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="2_q5vwy"]
+[ext_resource type="Texture2D" uid="uid://ddg4o7focriiq" path="res://tiny_wizard/assets/placeholder_art/gui/box.png" id="1_smo3t"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="2_q5vwy"]
 
 [node name="Winner" type="Control"]
 layout_mode = 3

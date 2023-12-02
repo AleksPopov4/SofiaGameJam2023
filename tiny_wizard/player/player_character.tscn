@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=3 uid="uid://bnuih6qfwgu2p"]
+[gd_scene load_steps=65 format=3 uid="uid://bnuih6qfwgu2p"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_4ld63"]
 [ext_resource type="Script" path="res://tiny_wizard/player/player_character.gd" id="2_q71sv"]
@@ -7,20 +7,18 @@
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="5_mb7yt"]
 [ext_resource type="Script" path="res://tiny_wizard/player/character_visual.gd" id="5_phrov"]
 [ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="6_cewe3"]
-[ext_resource type="Texture2D" uid="uid://dl0qbyy8g7esj" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="6_rdbn7"]
+[ext_resource type="Texture2D" uid="uid://boi0uhjm0bygt" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="6_rdbn7"]
 [ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="7_jbxno"]
 [ext_resource type="PackedScene" uid="uid://bqdmmt2bdsek2" path="res://tiny_wizard/player/weapon/arrow_shooter.tscn" id="9_8ad45"]
-[ext_resource type="Texture2D" uid="uid://dm7vx2w83k3af" path="res://tiny_wizard/assets/art/playerface.png" id="9_d0foh"]
-[ext_resource type="Texture2D" uid="uid://bpe2d7ja10b3l" path="res://tiny_wizard/assets/art/playerbody.png" id="9_qqu0i"]
-[ext_resource type="Texture2D" uid="uid://ht8wxp5r22jw" path="res://tiny_wizard/assets/art/hat.png" id="10_vqe68"]
+[ext_resource type="Texture2D" uid="uid://r4o1h8uhcc7u" path="res://tiny_wizard/assets/art/playerface.png" id="9_d0foh"]
+[ext_resource type="Texture2D" uid="uid://chglgk4ihlrhl" path="res://tiny_wizard/assets/art/playerbody.png" id="9_qqu0i"]
+[ext_resource type="Texture2D" uid="uid://i6vbin81tm61" path="res://tiny_wizard/assets/art/hat.png" id="10_vqe68"]
 [ext_resource type="Script" path="res://tiny_wizard/player/player_input.gd" id="14_fbme6"]
-[ext_resource type="PackedScene" uid="uid://cutbxdc0us7um" path="res://tiny_wizard/pets/snake.tscn" id="15_t217l"]
-[ext_resource type="PackedScene" uid="uid://ueascka14r3n" path="res://tiny_wizard/pets/bear.tscn" id="16_udede"]
-[ext_resource type="PackedScene" uid="uid://cxgxmg3mn8y0s" path="res://tiny_wizard/pets/parrot.tscn" id="17_17xml"]
+[ext_resource type="Script" path="res://tiny_wizard/player/PetPositions.gd" id="15_cful8"]
 
 [sub_resource type="Resource" id="Resource_h2g7o"]
 script = ExtResource("5_mb7yt")
-max_speed = 300.0
+max_speed = 500.0
 acceleration = 0.4
 friction = 0.19
 impulse_force = 0.0
@@ -477,32 +475,32 @@ libraries = {
 script = ExtResource("14_fbme6")
 
 [node name="PetPositions" type="Node2D" parent="." index="5"]
+script = ExtResource("15_cful8")
 
-[node name="Marker2D" type="Marker2D" parent="PetPositions" index="0"]
-position = Vector2(-93.3333, -120)
+[node name="Marker1" type="Marker2D" parent="PetPositions" index="0"]
+position = Vector2(-90, -120)
 scale = Vector2(1.66667, 1.66667)
 
-[node name="Marker2D2" type="Marker2D" parent="PetPositions" index="1"]
-position = Vector2(-1.66667, -198.333)
+[node name="Marker2" type="Marker2D" parent="PetPositions" index="1"]
+position = Vector2(0, -200)
 scale = Vector2(1.66667, 1.66667)
 
-[node name="Marker2D3" type="Marker2D" parent="PetPositions" index="2"]
-position = Vector2(81.6667, -120)
+[node name="Marker3" type="Marker2D" parent="PetPositions" index="2"]
+position = Vector2(80, -120)
+scale = Vector2(1.66667, 1.66667)
+
+[node name="Marker4" type="Marker2D" parent="PetPositions" index="3"]
+position = Vector2(80, 0)
+scale = Vector2(1.66667, 1.66667)
+
+[node name="Marker5" type="Marker2D" parent="PetPositions" index="4"]
+position = Vector2(-90, 0)
+scale = Vector2(1.66667, 1.66667)
+
+[node name="Marker6" type="Marker2D" parent="PetPositions" index="5"]
+position = Vector2(0, 50)
 scale = Vector2(1.66667, 1.66667)
 
 [node name="Pets" type="Node" parent="." index="7"]
-
-[node name="Bear" parent="Pets" index="0" node_paths=PackedStringArray("followPosition") instance=ExtResource("16_udede")]
-visible = false
-max_distance = 120
-followPosition = NodePath("../../PetPositions/Marker2D2")
-
-[node name="Snake" parent="Pets" index="1" node_paths=PackedStringArray("followPosition") instance=ExtResource("15_t217l")]
-visible = false
-followPosition = NodePath("../../PetPositions/Marker2D")
-
-[node name="Parrot" parent="Pets" index="2" node_paths=PackedStringArray("followPosition") instance=ExtResource("17_17xml")]
-visible = false
-followPosition = NodePath("../../PetPositions/Marker2D3")
 
 [connection signal="animation_finished" from="Visual/Head" to="Visual" method="_on_head_animation_finished"]

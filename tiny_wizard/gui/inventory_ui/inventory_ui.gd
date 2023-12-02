@@ -14,8 +14,8 @@ func _ready():
 	var coinCount = inventory.get_item_amount("Coin")
 	if coinCount > 0:
 		inventory.remove_item("Coin", coinCount)
-#	for i in range(3):
-#		inventory.add_item(preload("res://tiny_wizard/items/coin/coin.tres"))
+	for i in range(10):
+		inventory.add_item(preload("res://tiny_wizard/items/coin/coin.tres"))
 #	inventory.add_item(preload("res://tiny_wizard/items/pickable_bomb/bomb.tres"))
 
 func on_item_changed(item:QuiverItem):

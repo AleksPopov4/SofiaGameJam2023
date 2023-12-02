@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://ddyut0g0ps6tk"]
 
 [ext_resource type="PackedScene" uid="uid://b07scjppvjojd" path="res://tiny_wizard/gui/shop_ui/base_item.tscn" id="1_pbja1"]
-[ext_resource type="Texture2D" uid="uid://dmwqrra3c3jco" path="res://tiny_wizard/assets/placeholder_art/pets/bear.png" id="2_g4oyf"]
+[ext_resource type="Texture2D" uid="uid://dgqcupwyllr0d" path="res://tiny_wizard/assets/placeholder_art/pets/bear.png" id="2_g4oyf"]
 [ext_resource type="Script" path="res://tiny_wizard/gui/shop_ui/bear_item.gd" id="2_uvjg2"]
 
 [node name="BearItem" instance=ExtResource("1_pbja1")]

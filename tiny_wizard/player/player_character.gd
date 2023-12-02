@@ -1,6 +1,7 @@
 extends QuiverCharacter
 
 @export var gui_path: NodePath
+@onready var PetsPosition = $PetPositions
 
 var arrow_types = {
 	'normal': preload("res://tiny_wizard/player/weapon/bullet/arrow.tscn"),

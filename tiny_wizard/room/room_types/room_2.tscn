@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cg2l5b3ctrjne" path="res://tiny_wizard/gui/shop_ui/snake_item.tscn" id="2_b1cjs"]
 [ext_resource type="PackedScene" uid="uid://ddyut0g0ps6tk" path="res://tiny_wizard/gui/shop_ui/bear_item.tscn" id="3_legjy"]
 [ext_resource type="PackedScene" uid="uid://bh2ncoogc6wbv" path="res://tiny_wizard/gui/shop_ui/parrot_item.tscn" id="4_cj6um"]
-[ext_resource type="FontFile" uid="uid://cbarytf8p01pk" path="res://tiny_wizard/assets/fonts/NationalCartoon.ttf" id="5_3c3bn"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="6_pbyag"]
+[ext_resource type="FontFile" uid="uid://ks61emycwouj" path="res://tiny_wizard/assets/fonts/NationalCartoon.ttf" id="5_3c3bn"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="6_pbyag"]
 [ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="7_sg3ta"]
 
 [node name="Room" instance=ExtResource("1_o627n")]
@@ -15,7 +15,6 @@ position = Vector2(8, 25)
 
 [node name="SnakeItem" parent="." index="7" instance=ExtResource("2_b1cjs")]
 position = Vector2(350, 300)
-coins_price = 6
 
 [node name="BearItem" parent="." index="8" instance=ExtResource("3_legjy")]
 position = Vector2(520, 300)

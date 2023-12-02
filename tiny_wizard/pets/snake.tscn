@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://doatvfk86uab3" path="res://tiny_wizard/pets/base_pet.tscn" id="1_bk030"]
 [ext_resource type="Script" path="res://tiny_wizard/pets/snake.gd" id="2_xfy62"]
 [ext_resource type="PackedScene" uid="uid://cop8ouksmiyov" path="res://top-down-shooter-core/weapons/distance_weapon.tscn" id="3_51ctb"]
-[ext_resource type="Texture2D" uid="uid://dmep3cot0jeb5" path="res://tiny_wizard/assets/placeholder_art/pets/snake.png" id="3_c10mp"]
+[ext_resource type="Texture2D" uid="uid://bdna2ppob3rfk" path="res://tiny_wizard/assets/art/drones/Idle.png" id="3_jx5f5"]
 [ext_resource type="PackedScene" uid="uid://cn2rluaw7o10o" path="res://tiny_wizard/pets/weapons/poison_arrow_pet.tscn" id="4_mvvi4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_851wv"]
-radius = 628.353
+radius = 316.24
 
 [sub_resource type="Animation" id="Animation_uup1k"]
 length = 0.001
@@ -22,7 +22,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.3, 0.3)]
+"values": [Vector2(3, 3)]
 }
 
 [sub_resource type="Animation" id="Animation_luphl"]
@@ -39,7 +39,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 0.5),
 "transitions": PackedFloat32Array(1, 0.420448, 1),
 "update": 0,
-"values": [Vector2(0.3, 0.3), Vector2(0.5, 0.5), Vector2(0.3, 0.3)]
+"values": [Vector2(3, 3), Vector2(4, 4), Vector2(3, 3)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p7o8k"]
@@ -52,9 +52,10 @@ _data = {
 script = ExtResource("2_xfy62")
 
 [node name="Visual" parent="." index="0"]
-position = Vector2(0.399966, 0.399997)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_c10mp")
+scale = Vector2(3, 3)
+texture = ExtResource("3_jx5f5")
+region_enabled = true
+region_rect = Rect2(48, 0, 48, 48)
 
 [node name="DistanceWeapon" parent="." index="1" instance=ExtResource("3_51ctb")]
 shoot_delay = 1.7

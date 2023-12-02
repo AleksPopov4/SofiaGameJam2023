@@ -11,6 +11,7 @@ var arrow_types = {
 
 func _ready():
 	Globals.connect("BOSS_DIED", OnBossDeath)
+	Globals.connect("PLAYER_DIED", OnPlayerDeath)
 	super._ready()
 	for pet in $Pets.get_children():
 		pet.get_node("Area2D").monitoring = false
@@ -18,6 +19,8 @@ func _ready():
 func hit(damage:=1, from:=Vector2.ZERO, color := Color.WHITE):
 	super.hit(damage, from)
 	$Visual/AnimationPlayer.play("Blink")
+	if not $AudioStreamPlayer.playing:
+		$AudioStreamPlayer.play()
 
 func _process(delta):
 	if Input.is_action_just_pressed("drop_bomb"):
@@ -37,3 +40,7 @@ func show_pet(pet_name):
 	
 func OnBossDeath():
 	set_physics_process(false)
+	
+func OnPlayerDeath():
+	pass
+	#$AudioStreamPlayer.stop()

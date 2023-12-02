@@ -5,8 +5,11 @@ var _current_room := Vector2i.ZERO
 var rooms = {}
 
 func _ready():
+	$AudioStreamPlayer.play()
+	
 	for room in $Rooms.get_children():
 		room.door_entered.connect(self.move_camera)
+		room.door_entered.connect(play_sound)
 		
 		var room_pos = Vector2i((room.global_position - Vector2(0,0)) / room.ROOM_SIZE)
 		rooms[room_pos] = room
@@ -20,6 +23,8 @@ func _ready():
 		room.hide_up_door = !rooms.has(room_pos + Vector2i.UP)
 		room.update_doors()
 
+func play_sound(direction):
+	$AudioStreamPlayer.play()
 
 func move_camera(direction):
 	

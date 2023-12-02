@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://cxl7rbtvsb5nc"]
+[gd_scene load_steps=26 format=3 uid="uid://cxl7rbtvsb5nc"]
 
 [ext_resource type="Script" path="res://tiny_wizard/tiny_wizard_main.gd" id="1_5rjdy"]
 [ext_resource type="PackedScene" uid="uid://bnuih6qfwgu2p" path="res://tiny_wizard/player/player_character.tscn" id="2_5wjcq"]
@@ -20,12 +20,24 @@
 [ext_resource type="PackedScene" uid="uid://ynvigkewd6wy" path="res://tiny_wizard/utils/screen_shake/screen_shake.tscn" id="15_3pcn1"]
 [ext_resource type="PackedScene" uid="uid://2v0721jcyyyw" path="res://tiny_wizard/room/room_types/room_health.tscn" id="15_gkfu8"]
 [ext_resource type="PackedScene" uid="uid://c70wougnmqni2" path="res://tiny_wizard/room/room_types/room_2.tscn" id="16_mqrf6"]
+[ext_resource type="AudioStream" uid="uid://bdf44c6ne0b5s" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_1.wav" id="21_rndcn"]
+[ext_resource type="AudioStream" uid="uid://demiusswv7frs" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_2.wav" id="22_w5mud"]
+[ext_resource type="AudioStream" uid="uid://bllbwk4sa8kfo" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_3.wav" id="23_fbd7b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u3mlp"]
 font = ExtResource("11_urlpb")
 font_size = 32
 outline_size = 2
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4o8u3"]
+streams_count = 3
+stream_0/stream = ExtResource("21_rndcn")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("22_w5mud")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("23_fbd7b")
+stream_2/weight = 1.0
 
 [node name="TinyWizardDemo" type="Node2D"]
 y_sort_enabled = true
@@ -137,5 +149,8 @@ visible = false
 inventory = ExtResource("14_ui8tp")
 
 [node name="ScreenShake" parent="Camera2D" instance=ExtResource("15_3pcn1")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_4o8u3")
 
 [connection signal="shoot" from="Character" to="Character/Visual/DistanceWeapon" method="shoot"]

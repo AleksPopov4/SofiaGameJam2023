@@ -145,7 +145,8 @@ position = Vector2(2048, 1600)
 anchor_mode = 0
 
 [node name="GUI" parent="Camera2D" instance=ExtResource("13_ucw2f")]
-visible = false
+offset = Vector2(0, 600)
+transform = Transform2D(1, 0, 0, 1, 0, 600)
 inventory = ExtResource("14_ui8tp")
 
 [node name="ScreenShake" parent="Camera2D" instance=ExtResource("15_3pcn1")]

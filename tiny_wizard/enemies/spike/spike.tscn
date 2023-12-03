@@ -1,12 +1,14 @@
-[gd_scene load_steps=14 format=3 uid="uid://c5hydxk8d7a7u"]
+[gd_scene load_steps=16 format=3 uid="uid://c5hydxk8d7a7u"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_4j1fo"]
 [ext_resource type="Script" path="res://tiny_wizard/enemies/spike/Visual.gd" id="2_fxpxc"]
 [ext_resource type="PackedScene" uid="uid://bexmgl51u6bpv" path="res://top-down-shooter-core/weapons/melee_weapon.tscn" id="3_085dk"]
 [ext_resource type="Script" path="res://tiny_wizard/enemies/spike/Behavior.gd" id="3_fek7n"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_ij8c3"]
-[ext_resource type="Texture2D" uid="uid://c8y3xcqob3hqu" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/spikeBall1.png" id="3_quwwi"]
-[ext_resource type="Texture2D" uid="uid://cbwr056wr57ia" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/spikeBall_2.png" id="4_2d20t"]
+[ext_resource type="Texture2D" uid="uid://dso2de5jebxm6" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/trion1.png" id="4_yy7y7"]
+[ext_resource type="Texture2D" uid="uid://voyb7bscq7p5" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/trion2.png" id="5_q8qug"]
+[ext_resource type="Texture2D" uid="uid://231e77iddqr0" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/trion3.png" id="6_pjcxo"]
+[ext_resource type="Texture2D" uid="uid://cuhrs1mmxanm2" path="res://tiny_wizard/assets/placeholder_art/enemies/spike/trion4.png" id="7_pa216"]
 [ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="9_btqke"]
 [ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="10_8vid1"]
 
@@ -21,10 +23,16 @@ impulse_force = 0.0
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_quwwi")
+"texture": ExtResource("4_yy7y7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_2d20t")
+"texture": ExtResource("5_q8qug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pjcxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_pa216")
 }],
 "loop": true,
 "name": &"default",
@@ -47,7 +55,7 @@ physics_stats = SubResource("Resource_h6dpg")
 script = ExtResource("2_fxpxc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
-scale = Vector2(0.45, 0.45)
+scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_hgyfq")
 autoplay = "default"
 

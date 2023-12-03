@@ -1,7 +1,6 @@
-[gd_scene load_steps=14 format=3 uid="uid://c45gqa1w6c20d"]
+[gd_scene load_steps=13 format=3 uid="uid://c45gqa1w6c20d"]
 
 [ext_resource type="Script" path="res://tiny_wizard/gui/ui_manager.gd" id="1_56tem"]
-[ext_resource type="Texture2D" uid="uid://14og1i355pef" path="res://tiny_wizard/assets/placeholder_art/gui/ui_background.png" id="2_2gyvq"]
 [ext_resource type="PackedScene" uid="uid://b63bewfwc5ihq" path="res://tiny_wizard/gui/end_screen.tscn" id="2_r72in"]
 [ext_resource type="Texture2D" uid="uid://bxnxr7m3xfj3t" path="res://tiny_wizard/assets/placeholder_art/icon_mini.png" id="3_hwuvp"]
 [ext_resource type="PackedScene" uid="uid://cuu63701ahlva" path="res://tiny_wizard/gui/inventory_ui/inventory_ui.tscn" id="4_80vvw"]
@@ -38,7 +37,6 @@ layout_mode = 0
 anchor_right = 1.0
 offset_bottom = 203.0
 grow_horizontal = 2
-texture = ExtResource("2_2gyvq")
 stretch_mode = 2
 metadata/_edit_lock_ = true
 
@@ -57,12 +55,14 @@ theme_override_constants/separation = 50
 theme_override_styles/separator = SubResource("StyleBoxFlat_fe4ma")
 
 [node name="Icon" type="TextureRect" parent="TopUI/TextureRect/MarginContainer/HBoxContainer"]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("3_hwuvp")
 stretch_mode = 3
 
 [node name="InventoryUI" parent="TopUI/TextureRect/MarginContainer/HBoxContainer" instance=ExtResource("4_80vvw")]
+visible = false
 layout_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="TopUI/TextureRect/MarginContainer/HBoxContainer"]
@@ -95,6 +95,7 @@ alignment = 1
 
 [node name="BulletUITexture" type="TextureRect" parent="TopUI/TextureRect/CenterContainer/HBoxContainer"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 texture = SubResource("AtlasTexture_sf2fl")
 stretch_mode = 5
@@ -102,6 +103,7 @@ metadata/_edit_layout_mode = 1
 
 [node name="BulletLabel" type="Label" parent="TopUI/TextureRect/CenterContainer/HBoxContainer"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_5xnd7")
 theme_override_font_sizes/font_size = 25

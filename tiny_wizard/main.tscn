@@ -124,7 +124,7 @@ position = Vector2(1024, 0)
 hide_right_door = true
 
 [node name="Room_1_1" parent="Rooms" instance=ExtResource("16_mqrf6")]
-position = Vector2(1024, 800)
+position = Vector2(1039, 854)
 hide_right_door = true
 hide_down_door = true
 hide_left_door = true

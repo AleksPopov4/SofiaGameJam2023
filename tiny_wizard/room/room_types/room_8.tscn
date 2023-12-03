@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://7yddsgvc3t8j"]
+[gd_scene load_steps=8 format=3 uid="uid://7yddsgvc3t8j"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
 [ext_resource type="PackedScene" uid="uid://437audp01bpu" path="res://tiny_wizard/enemies/tank/tank.tscn" id="2_rqsnl"]
 [ext_resource type="PackedScene" uid="uid://cdb6il7uu0i7v" path="res://tiny_wizard/items/hearts/half_shield.tscn" id="3_6rijx"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_opten"]
-[ext_resource type="PackedScene" uid="uid://ch5dnqr8q5qdy" path="res://tiny_wizard/items/pickable_bomb/pickable_bomb.tscn" id="4_thnta"]
 [ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="6_r2tyr"]
 
 [sub_resource type="Resource" id="Resource_qtsbv"]
@@ -17,34 +16,29 @@ max_life = 100
 
 [node name="Room" instance=ExtResource("1_o627n")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(196622, 262144, 1, 327694, 262144, 1, 262151, 131072, 0, 262152, 131072, 0, 262149, 65536, 0, 262150, 65536, 2, 327686, 196608, 3, 196614, 196608, 1, 262153, 65536, 2, 262154, 196608, 0, 196617, 196608, 1, 327689, 196608, 3)
-
 [node name="Tank" parent="Enemies" index="0" instance=ExtResource("2_rqsnl")]
-position = Vector2(249, 297)
+position = Vector2(116, 226)
 character_stats = SubResource("Resource_qtsbv")
 
 [node name="Tank2" parent="Enemies" index="1" instance=ExtResource("2_rqsnl")]
-position = Vector2(763, 302)
+position = Vector2(112, 609)
+character_stats = SubResource("Resource_shkro")
+
+[node name="Tank3" parent="Enemies" index="2" instance=ExtResource("2_rqsnl")]
+position = Vector2(895, 247)
 character_stats = SubResource("Resource_shkro")
 
 [node name="HalfShield" parent="." index="7" instance=ExtResource("3_6rijx")]
-position = Vector2(413, 454)
+position = Vector2(874, 622)
 
 [node name="HalfShield2" parent="." index="8" instance=ExtResource("3_6rijx")]
-position = Vector2(604, 451)
+position = Vector2(904, 655)
 
-[node name="PickableBomb" parent="." index="9" instance=ExtResource("4_thnta")]
-position = Vector2(905, 312)
+[node name="Barrel" parent="." index="9" instance=ExtResource("6_r2tyr")]
+position = Vector2(888, 548)
 
-[node name="Barrel" parent="." index="10" instance=ExtResource("6_r2tyr")]
-position = Vector2(330, 163)
+[node name="Barrel2" parent="." index="10" instance=ExtResource("6_r2tyr")]
+position = Vector2(825, 548)
 
-[node name="Barrel2" parent="." index="11" instance=ExtResource("6_r2tyr")]
-position = Vector2(682, 156)
-
-[node name="Barrel3" parent="." index="12" instance=ExtResource("6_r2tyr")]
-position = Vector2(250, 411)
-
-[node name="Barrel4" parent="." index="13" instance=ExtResource("6_r2tyr")]
-position = Vector2(769, 417)
+[node name="Barrel3" parent="." index="11" instance=ExtResource("6_r2tyr")]
+position = Vector2(823, 626)

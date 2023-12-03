@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=3 uid="uid://bnuih6qfwgu2p"]
+[gd_scene load_steps=46 format=3 uid="uid://bnuih6qfwgu2p"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_4ld63"]
 [ext_resource type="Script" path="res://tiny_wizard/player/player_character.gd" id="2_q71sv"]
@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://b33l4xmdjq52s" path="res://tiny_wizard/assets/art/player/WALKINGDOWN3.png" id="15_qiu5o"]
 [ext_resource type="Texture2D" uid="uid://06div5w7y8dv" path="res://tiny_wizard/assets/art/player/WALKINGUP1.png" id="16_admvi"]
 [ext_resource type="Texture2D" uid="uid://3x5lkfmom2cr" path="res://tiny_wizard/assets/art/player/WALKINGLEFT1.png" id="16_gk8c4"]
-[ext_resource type="PackedScene" uid="uid://cutbxdc0us7um" path="res://tiny_wizard/pets/drone.tscn" id="16_ocmd1"]
 [ext_resource type="AudioStream" uid="uid://fw705nk4vx4f" path="res://tiny_wizard/assets/SOUNDS/player/HIT_1_V2.wav" id="16_y2k3l"]
 [ext_resource type="Texture2D" uid="uid://w3siguo4kltj" path="res://tiny_wizard/assets/art/player/WALKINGLEFT2.png" id="17_7waqx"]
 [ext_resource type="Texture2D" uid="uid://bjvui6uso17j0" path="res://tiny_wizard/assets/art/player/WALKINGUP2.png" id="17_ilf6w"]
@@ -332,9 +331,6 @@ position = Vector2(0, 50)
 scale = Vector2(1.66667, 1.66667)
 
 [node name="Pets" type="Node" parent="." index="7"]
-
-[node name="Drone" parent="Pets" index="0" node_paths=PackedStringArray("followPosition") instance=ExtResource("16_ocmd1")]
-followPosition = NodePath("../../PetPositions/Marker1")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." index="8"]
 stream = SubResource("AudioStreamRandomizer_ca7wa")

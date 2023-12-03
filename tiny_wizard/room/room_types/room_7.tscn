@@ -28,6 +28,9 @@ max_life = 100
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
+[node name="DownSpawnPoint" parent="." index="2"]
+position = Vector2(512, 493)
+
 [node name="TileMap" parent="." index="5"]
 layer_0/tile_data = PackedInt32Array(393230, 262144, 1, 131074, 262144, 1, 131084, 262144, 1, 458756, 262144, 1, 458762, 262144, 1)
 

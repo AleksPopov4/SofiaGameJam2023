@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3 uid="uid://bicmr4efloojq"]
 
 [ext_resource type="Script" path="res://tiny_wizard/interactable_objects/barrels/Barrel.gd" id="1_bdu8a"]
-[ext_resource type="Texture2D" uid="uid://bilgdobx7hc2o" path="res://tiny_wizard/assets/placeholder_art/objects/barrel.png" id="1_va8ir"]
 [ext_resource type="PackedScene" uid="uid://blku8e2ns5olf" path="res://tiny_wizard/utils/Effects/explosion_anim.tscn" id="2_0olys"]
+[ext_resource type="Texture2D" uid="uid://ctx758n7v7n6k" path="res://tiny_wizard/assets/art/barel.png" id="2_xuo4a"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_77gl0"]
-radius = 28.0
+radius = 19.0
 height = 64.0
 
 [sub_resource type="Animation" id="Animation_rvveq"]
@@ -32,7 +32,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0.12, 0.12)]
+"values": [Vector2(0.9, 0.9)]
 }
 
 [sub_resource type="Animation" id="Animation_41kqu"]
@@ -60,7 +60,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0.12, 0.12), Vector2(0.13, 0.13)]
+"values": [Vector2(0.9, 0.9), Vector2(1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fs0eg"]
@@ -76,13 +76,15 @@ collision_mask = 0
 script = ExtResource("1_bdu8a")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("1_va8ir")
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_xuo4a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6, 4)
 shape = SubResource("CapsuleShape2D_77gl0")
 
 [node name="ExplosionAnim" parent="." instance=ExtResource("2_0olys")]
+metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

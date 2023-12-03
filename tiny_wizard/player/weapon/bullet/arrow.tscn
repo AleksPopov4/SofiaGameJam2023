@@ -79,9 +79,10 @@ speed = 600.0
 life_time = 1.2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0"]
+modulate = Color(0, 0, 0.0117647, 1)
 y_sort_enabled = true
 position = Vector2(1.66667, -26.6667)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_pclq8")
 autoplay = "default"
 

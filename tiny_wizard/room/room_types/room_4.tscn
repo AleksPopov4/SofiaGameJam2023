@@ -1,50 +1,13 @@
-[gd_scene load_steps=11 format=3 uid="uid://buq05y654f2am"]
+[gd_scene load_steps=4 format=3 uid="uid://buq05y654f2am"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
-[ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="2_4vaea"]
-[ext_resource type="PackedScene" uid="uid://437audp01bpu" path="res://tiny_wizard/enemies/tank/tank.tscn" id="3_44wve"]
-[ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="4_7tqai"]
-[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="5_2tjiv"]
+[ext_resource type="Texture2D" uid="uid://cnwmoustkkmoi" path="res://tiny_wizard/assets/art/rooms/stage_baby.png" id="2_4w5fd"]
 [ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="6_igtnt"]
-[ext_resource type="PackedScene" uid="uid://cdb6il7uu0i7v" path="res://tiny_wizard/items/hearts/half_shield.tscn" id="7_w6b2k"]
-[ext_resource type="FontFile" uid="uid://cbarytf8p01pk" path="res://tiny_wizard/assets/fonts/NationalCartoon.ttf" id="8_6qjdk"]
-
-[sub_resource type="Resource" id="Resource_e2bcp"]
-script = ExtResource("5_2tjiv")
-max_life = 100
-
-[sub_resource type="Resource" id="Resource_or0a2"]
-script = ExtResource("5_2tjiv")
-max_life = 60
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(196613, 0, 1, 262149, 0, 2, 327685, 0, 3, 327686, 65536, 3, 196614, 131072, 1, 196617, 0, 1, 327689, 65536, 3, 196618, 131072, 1, 262154, 131072, 2, 327690, 131072, 3, 327687, 131072, 0, 327688, 131072, 0, 262150, 131072, 2, 262153, 0, 2)
-
-[node name="BombEnemy" parent="Enemies" index="0" instance=ExtResource("2_4vaea")]
-position = Vector2(511, 288)
-
-[node name="Tank" parent="Enemies" index="1" instance=ExtResource("3_44wve")]
-position = Vector2(784, 299)
-character_stats = SubResource("Resource_e2bcp")
-
-[node name="Spike" parent="Enemies" index="2" instance=ExtResource("4_7tqai")]
-position = Vector2(222, 306)
-character_stats = SubResource("Resource_or0a2")
+[node name="RoomWalls" parent="." index="0"]
+texture = ExtResource("2_4w5fd")
 
 [node name="HalfHeart" parent="." index="7" instance=ExtResource("6_igtnt")]
 position = Vector2(512, 242)
-
-[node name="HalfShield" parent="." index="8" instance=ExtResource("7_w6b2k")]
-position = Vector2(514, 434)
-
-[node name="Label" type="Label" parent="." index="9"]
-offset_left = 453.0
-offset_top = 481.0
-offset_right = 575.0
-offset_bottom = 507.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("8_6qjdk")
-theme_override_font_sizes/font_size = 20
-text = "BOSS ROOM"

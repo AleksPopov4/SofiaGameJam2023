@@ -1,10 +1,10 @@
 [gd_scene load_steps=6 format=3 uid="uid://g0h4125s3myr"]
 
 [ext_resource type="Script" path="res://tiny_wizard/gui/comic_ending_one.gd" id="1_vpkbv"]
-[ext_resource type="Texture2D" uid="uid://cya63ics3vw8y" path="res://tiny_wizard/assets/art/comic/Ending_1.png" id="2_dkfex"]
+[ext_resource type="Texture2D" uid="uid://ddl0nssbckdya" path="res://tiny_wizard/assets/art/comic/Ending_1.png" id="2_dkfex"]
 [ext_resource type="PackedScene" uid="uid://bmewgmmmf4p2w" path="res://tiny_wizard/gui/dialogue.tscn" id="3_00a6a"]
-[ext_resource type="Texture2D" uid="uid://doi344qsjqof7" path="res://tiny_wizard/assets/art/comic/Ending_2.png" id="4_if0o2"]
-[ext_resource type="Texture2D" uid="uid://beg6ljvd6feh4" path="res://tiny_wizard/gui/Ending_3.png" id="5_iqxk3"]
+[ext_resource type="Texture2D" uid="uid://78kxqwij8bqo" path="res://tiny_wizard/assets/art/comic/Ending_2.png" id="4_if0o2"]
+[ext_resource type="Texture2D" uid="uid://c6d0gdprhr2xn" path="res://tiny_wizard/gui/Ending_3.png" id="5_iqxk3"]
 
 [node name="Comic" type="Control"]
 layout_mode = 3

@@ -1,7 +1,8 @@
 extends Node2D
 
 var _current_room := Vector2i.ZERO
-
+var baby_room = Vector2i(1,2)
+var boss_room = Vector2i(1,3)
 var rooms = {}
 
 func _ready():
@@ -24,11 +25,20 @@ func _ready():
 		room.update_doors()
 
 func play_sound(direction):
+	$BossPlayer.stop()
+	$BabyPlayer.stop()
 	$AudioStreamPlayer.play()
+	if baby_room == _current_room:
+		$AudioStreamPlayer.stop()
+		$BabyPlayer.play()
+	if boss_room == _current_room:
+		$AudioStreamPlayer.stop()
+		$BossPlayer.play()
+	
 
 func move_camera(direction):
-	
 	_current_room += Vector2i(direction)
+	print(_current_room)
 	var next_room = get_room(_current_room)
 	print(
 		"Entering Room ", get_current_room().get_room_matrix_position(), 

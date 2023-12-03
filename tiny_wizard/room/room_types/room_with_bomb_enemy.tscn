@@ -1,10 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://cgssts2jpq55i"]
+[gd_scene load_steps=5 format=3 uid="uid://cgssts2jpq55i"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_vm07o"]
 [ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="2_0qc8x"]
+[ext_resource type="Texture2D" uid="uid://bj7kct0vurnjf" path="res://tiny_wizard/assets/art/rooms/stage_04.png" id="2_djig5"]
 [ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="3_xi3qc"]
 
 [node name="RoomWithbombs" instance=ExtResource("1_vm07o")]
+
+[node name="RoomWalls" parent="." index="0"]
+texture = ExtResource("2_djig5")
+
+[node name="Enemies" parent="." index="6"]
+position = Vector2(19, 161)
 
 [node name="BombEnemy" parent="Enemies" index="0" instance=ExtResource("2_0qc8x")]
 position = Vector2(445, 157)

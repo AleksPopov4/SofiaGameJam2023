@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://dbvt63dreirct"]
+[gd_scene load_steps=10 format=3 uid="uid://dbvt63dreirct"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
+[ext_resource type="Texture2D" uid="uid://d0ee8ovcd2d35" path="res://tiny_wizard/assets/art/rooms/stage_02.png" id="2_m0fo6"]
 [ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="3_14fun"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_ycsgk"]
 
@@ -26,25 +27,25 @@ max_life = 60
 
 [node name="Room" instance=ExtResource("1_o627n")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(262155, 262144, 1, 262148, 262144, 1, 196619, 262144, 1, 196612, 262144, 1)
+[node name="RoomWalls" parent="." index="0"]
+texture = ExtResource("2_m0fo6")
 
 [node name="Spike" parent="Enemies" index="0" instance=ExtResource("3_14fun")]
-position = Vector2(520, 300)
+position = Vector2(515, 431)
 character_stats = SubResource("Resource_qu6xa")
 
 [node name="Spike2" parent="Enemies" index="1" instance=ExtResource("3_14fun")]
-position = Vector2(520, 300)
+position = Vector2(515, 431)
 character_stats = SubResource("Resource_bka0a")
 
 [node name="Spike3" parent="Enemies" index="2" instance=ExtResource("3_14fun")]
-position = Vector2(520, 300)
+position = Vector2(515, 431)
 character_stats = SubResource("Resource_xkp5g")
 
 [node name="Spike4" parent="Enemies" index="3" instance=ExtResource("3_14fun")]
-position = Vector2(520, 300)
+position = Vector2(515, 431)
 character_stats = SubResource("Resource_e38ju")
 
 [node name="Spike5" parent="Enemies" index="4" instance=ExtResource("3_14fun")]
-position = Vector2(520, 300)
+position = Vector2(515, 431)
 character_stats = SubResource("Resource_svgbx")

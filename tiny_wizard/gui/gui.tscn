@@ -1,14 +1,14 @@
 [gd_scene load_steps=14 format=3 uid="uid://c45gqa1w6c20d"]
 
 [ext_resource type="Script" path="res://tiny_wizard/gui/ui_manager.gd" id="1_56tem"]
-[ext_resource type="Texture2D" uid="uid://bhufw0n3irlnf" path="res://tiny_wizard/assets/placeholder_art/gui/ui_background.png" id="2_2gyvq"]
+[ext_resource type="Texture2D" uid="uid://14og1i355pef" path="res://tiny_wizard/assets/placeholder_art/gui/ui_background.png" id="2_2gyvq"]
 [ext_resource type="PackedScene" uid="uid://b63bewfwc5ihq" path="res://tiny_wizard/gui/end_screen.tscn" id="2_r72in"]
-[ext_resource type="Texture2D" uid="uid://bbetc37qlb0gw" path="res://tiny_wizard/assets/placeholder_art/icon_mini.png" id="3_hwuvp"]
+[ext_resource type="Texture2D" uid="uid://bxnxr7m3xfj3t" path="res://tiny_wizard/assets/placeholder_art/icon_mini.png" id="3_hwuvp"]
 [ext_resource type="PackedScene" uid="uid://cuu63701ahlva" path="res://tiny_wizard/gui/inventory_ui/inventory_ui.tscn" id="4_80vvw"]
 [ext_resource type="PackedScene" uid="uid://cbj1x6vtbaokb" path="res://tiny_wizard/gui/life_ui/hearts_ui.tscn" id="5_7glrf"]
 [ext_resource type="Resource" uid="uid://bx4cpu32gty6d" path="res://tiny_wizard/player/player_stats.tres" id="6_mshvq"]
-[ext_resource type="Texture2D" uid="uid://bcv0ekbtt06po" path="res://tiny_wizard/assets/art/arrow.png" id="7_8th4j"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="8_5xnd7"]
+[ext_resource type="Texture2D" uid="uid://g0yimfx3wgwc" path="res://tiny_wizard/assets/art/arrow.png" id="7_8th4j"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="8_5xnd7"]
 [ext_resource type="PackedScene" uid="uid://bil6g6suurpgp" path="res://tiny_wizard/gui/winner.tscn" id="9_m3hk5"]
 [ext_resource type="PackedScene" uid="uid://cjddeedqbs43" path="res://tiny_wizard/gui/pop_up.tscn" id="9_s5agl"]
 

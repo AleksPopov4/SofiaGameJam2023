@@ -71,7 +71,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_851wv"]
-radius = 408.456
+radius = 250.139
 
 [sub_resource type="Animation" id="Animation_uup1k"]
 length = 0.001

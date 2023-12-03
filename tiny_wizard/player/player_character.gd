@@ -13,8 +13,8 @@ func _ready():
 	Globals.connect("BOSS_DIED", OnBossDeath)
 	Globals.connect("PLAYER_DIED", OnPlayerDeath)
 	super._ready()
-	for pet in $Pets.get_children():
-		pet.get_node("Area2D").monitoring = false
+	#for pet in $Pets.get_children():
+		#pet.get_node("Area2D").monitoring = false
 
 func hit(damage:=1, from:=Vector2.ZERO, color := Color.WHITE):
 	super.hit(damage, from)
@@ -33,10 +33,10 @@ func change_arrow(arrow_scene):
 		var scene = arrow_scene.instantiate()
 		gui.change_bullet_ui(scene.icon, scene.labelName)
 		
-func show_pet(pet_name):
-	var pet = $Pets.get_node(pet_name)
-	pet.get_node("Area2D").monitoring = true
-	pet.show()
+#func show_pet(pet_name):
+	#var pet = $Pets.get_node(pet_name)
+	#pet.get_node("Area2D").monitoring = true
+	#pet.show()
 	
 func OnBossDeath():
 	set_physics_process(false)

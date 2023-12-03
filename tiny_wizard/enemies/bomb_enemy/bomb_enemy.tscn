@@ -111,8 +111,6 @@ texture = ExtResource("12_ipgbl")
 
 [node name="ExplosionAnim" parent="Visual" index="1" instance=ExtResource("6_uao0u")]
 unique_name_in_owner = true
-scale = Vector2(0.8, 0.8)
-animation = &"explosion"
 
 [node name="YellowFireParticles" parent="Visual" index="2" instance=ExtResource("7_sgr6y")]
 unique_name_in_owner = true

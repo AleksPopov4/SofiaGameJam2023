@@ -1,7 +1,40 @@
-[gd_scene load_steps=21 format=3 uid="uid://blku8e2ns5olf"]
+[gd_scene load_steps=30 format=3 uid="uid://blku8e2ns5olf"]
 
-[ext_resource type="Texture2D" uid="uid://cj0fexwlxufg" path="res://tiny_wizard/assets/art/bomb_explode.png" id="1_ee780"]
+[ext_resource type="Texture2D" uid="uid://dme6ill1xk0go" path="res://tiny_wizard/assets/art/bomb_explode.png" id="1_ee780"]
 [ext_resource type="Script" path="res://tiny_wizard/utils/Effects/explosion_anim.gd" id="2_iic61"]
+[ext_resource type="Texture2D" uid="uid://bkx8dcofd0dy4" path="res://tiny_wizard/assets/art/bomb_explosion.png" id="2_xh2sa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycpmi"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2y2r"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htffk"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1bl7"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwani"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egg65"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iva7q"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03byh"]
+atlas = ExtResource("2_xh2sa")
+region = Rect2(672, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ehax"]
 atlas = ExtResource("1_ee780")
@@ -71,6 +104,35 @@ region = Rect2(1032, 1032, 344, 344)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ycpmi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2y2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htffk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1bl7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwani")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egg65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iva7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03byh")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_5ehax")
 }, {
 "duration": 1.0,
@@ -119,7 +181,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_krrv4")
 }],
 "loop": false,
-"name": &"explosion",
+"name": &"explosion3",
 "speed": 25.0
 }, {
 "frames": [],
@@ -129,12 +191,12 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_v00t7"]
-radius = 165.339
+radius = 40.93
 
 [node name="ExplosionAnim" type="AnimatedSprite2D"]
 y_sort_enabled = true
 position = Vector2(-2, -18)
-scale = Vector2(0.75, 0.75)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3ueob")
 animation = &"idle"
 autoplay = "idle"
@@ -147,7 +209,7 @@ collision_mask = 10
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(4, -34.6667)
+position = Vector2(2.5, -3)
 shape = SubResource("CircleShape2D_v00t7")
 disabled = true
 

@@ -520,7 +520,6 @@ scale = Vector2(1.66667, 1.66667)
 [node name="Pets" type="Node" parent="." index="7"]
 
 [node name="Drone" parent="Pets" index="0" node_paths=PackedStringArray("followPosition") instance=ExtResource("16_ocmd1")]
-visible = false
 followPosition = NodePath("../../PetPositions/Marker1")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="." index="8"]

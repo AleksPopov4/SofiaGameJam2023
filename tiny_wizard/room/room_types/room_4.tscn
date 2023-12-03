@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://buq05y654f2am"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
-[ext_resource type="Texture2D" uid="uid://cnwmoustkkmoi" path="res://tiny_wizard/assets/art/rooms/stage_baby.png" id="2_4w5fd"]
-[ext_resource type="Texture2D" uid="uid://d1k8d5roslye3" path="res://tiny_wizard/assets/art/fx/flame1.png" id="4_1xj5l"]
-[ext_resource type="Texture2D" uid="uid://cfc27u3fprq8l" path="res://tiny_wizard/assets/art/fx/flame2.png" id="5_072qo"]
-[ext_resource type="Texture2D" uid="uid://1j1c54kbdldu" path="res://tiny_wizard/assets/art/fx/flame3.png" id="6_2otga"]
+[ext_resource type="Texture2D" uid="uid://o311bojd31ie" path="res://tiny_wizard/assets/art/rooms/stage_baby.png" id="2_4w5fd"]
+[ext_resource type="Texture2D" uid="uid://cd08el6bo8qe2" path="res://tiny_wizard/assets/art/fx/flame1.png" id="4_1xj5l"]
+[ext_resource type="Texture2D" uid="uid://c766y74a5dcc3" path="res://tiny_wizard/assets/art/fx/flame2.png" id="5_072qo"]
+[ext_resource type="Texture2D" uid="uid://bytehgy4v04jh" path="res://tiny_wizard/assets/art/fx/flame3.png" id="6_2otga"]
 [ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="6_igtnt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3v2ti"]
@@ -30,7 +30,7 @@ animations = [{
 texture = ExtResource("2_4w5fd")
 
 [node name="HalfHeart" parent="." index="7" instance=ExtResource("6_igtnt")]
-position = Vector2(512, 242)
+position = Vector2(368, 264)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="8"]
 position = Vector2(514.078, 356.083)

@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://g0h4125s3myr"]
+
+[ext_resource type="Script" path="res://tiny_wizard/gui/comic_ending_one.gd" id="1_vpkbv"]
+[ext_resource type="Texture2D" uid="uid://cya63ics3vw8y" path="res://tiny_wizard/assets/art/comic/Ending_1.png" id="2_dkfex"]
+[ext_resource type="PackedScene" uid="uid://bmewgmmmf4p2w" path="res://tiny_wizard/gui/dialogue.tscn" id="3_00a6a"]
+[ext_resource type="Texture2D" uid="uid://doi344qsjqof7" path="res://tiny_wizard/assets/art/comic/Ending_2.png" id="4_if0o2"]
+[ext_resource type="Texture2D" uid="uid://beg6ljvd6feh4" path="res://tiny_wizard/gui/Ending_3.png" id="5_iqxk3"]
+
+[node name="Comic" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 187.0
+offset_right = 4.0
+offset_bottom = 187.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vpkbv")
+
+[node name="First" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="First"]
+offset_left = -6.0
+offset_top = -185.0
+offset_right = 1774.0
+offset_bottom = 325.0
+scale = Vector2(0.575, 0.57)
+texture = ExtResource("2_dkfex")
+
+[node name="Dialogue" parent="First" instance=ExtResource("3_00a6a")]
+position = Vector2(-5, -98)
+
+[node name="Second" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Second"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -3.0
+offset_top = 105.0
+offset_right = 966.0
+offset_bottom = 462.0
+scale = Vector2(1.053, 0.75)
+texture = ExtResource("4_if0o2")
+
+[node name="Dialogue" parent="Second" instance=ExtResource("3_00a6a")]
+position = Vector2(-5, 178)
+
+[node name="Third" type="Node2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Third"]
+modulate = Color(1, 1, 1, 0)
+offset_left = -1.0
+offset_top = 378.0
+offset_right = 995.0
+offset_bottom = 756.0
+scale = Vector2(1.025, 0.62)
+texture = ExtResource("5_iqxk3")
+
+[node name="Dialogue" parent="Third" instance=ExtResource("3_00a6a")]
+position = Vector2(3, 427)
+
+[connection signal="message_end" from="First/Dialogue" to="." method="_on_dialogue_message_end"]
+[connection signal="message_end" from="Second/Dialogue" to="." method="_on_dialogue_message_end_2"]
+[connection signal="message_end" from="Third/Dialogue" to="." method="_on_dialogue_message_end_3"]

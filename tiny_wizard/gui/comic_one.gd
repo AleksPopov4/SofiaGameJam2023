@@ -20,7 +20,7 @@ func _on_dialogue_message_end():
 
 func _on_dialogue_message_end_2():
 	$Third/Dialogue.messages.clear()
-	$Third/Dialogue.messages = ["But I was not prepare for this...."]
+	$Third/Dialogue.messages = ["But I was not prepared for this...."]
 	
 	var tween = create_tween()
 	tween.tween_property($Third/TextureRect, "modulate:a", 1.0, 2.0).from(0.0)

@@ -1,69 +1,28 @@
-[gd_scene load_steps=19 format=3 uid="uid://cutbxdc0us7um"]
+[gd_scene load_steps=14 format=3 uid="uid://cutbxdc0us7um"]
 
 [ext_resource type="PackedScene" uid="uid://doatvfk86uab3" path="res://tiny_wizard/pets/base_pet.tscn" id="1_2ghxx"]
 [ext_resource type="Script" path="res://tiny_wizard/pets/drone.gd" id="2_hu6vw"]
-[ext_resource type="Texture2D" uid="uid://ciqvebdbig4pf" path="res://tiny_wizard/assets/art/drones/Scan.png" id="3_fgd5j"]
+[ext_resource type="Texture2D" uid="uid://dhbvws3ppnrty" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE1.png" id="3_15aja"]
 [ext_resource type="PackedScene" uid="uid://cop8ouksmiyov" path="res://top-down-shooter-core/weapons/distance_weapon.tscn" id="4_buxep"]
+[ext_resource type="Texture2D" uid="uid://c18pvc5xstpt" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE2.png" id="4_ng6t8"]
+[ext_resource type="Texture2D" uid="uid://bmth6lpotc6v6" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE3.png" id="5_7hlny"]
 [ext_resource type="PackedScene" uid="uid://b6ikwtf8k4nt6" path="res://tiny_wizard/player/weapon/bullet/violet_arrow.tscn" id="5_smpm2"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xxl1o"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oqca6"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m0ymu"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n0xpv"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0xo8d"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_myoab"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p7vvm"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(288, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bng1w"]
-atlas = ExtResource("3_fgd5j")
-region = Rect2(336, 0, 48, 48)
+[ext_resource type="Texture2D" uid="uid://g35agb4v2s2a" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE4.png" id="6_pl7tn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3agcs"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xxl1o")
+"texture": ExtResource("3_15aja")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_oqca6")
+"texture": ExtResource("4_ng6t8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_m0ymu")
+"texture": ExtResource("5_7hlny")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n0xpv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0xo8d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_myoab")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p7vvm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bng1w")
+"texture": ExtResource("6_pl7tn")
 }],
 "loop": true,
 "name": &"default",
@@ -71,7 +30,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_851wv"]
-radius = 250.139
+radius = 560.803
 
 [sub_resource type="Animation" id="Animation_uup1k"]
 length = 0.001

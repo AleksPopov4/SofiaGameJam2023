@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://cnoc26x8qgyyw"]
+[gd_scene load_steps=25 format=3 uid="uid://cnoc26x8qgyyw"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
@@ -7,10 +7,13 @@
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_x7s4q"]
 [ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="4_2ltao"]
 [ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="5_1n0ap"]
+[ext_resource type="Texture2D" uid="uid://dhbvws3ppnrty" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE1.png" id="7_ece71"]
 [ext_resource type="Script" path="res://tiny_wizard/enemies/black_fly/black_fly_behavior.gd" id="7_g1frr"]
 [ext_resource type="PackedScene" uid="uid://c81dr52jie1dv" path="res://tiny_wizard/enemies/red_fly/red_fly_weapon.tscn" id="7_g7bvv"]
-[ext_resource type="Texture2D" uid="uid://ciqvebdbig4pf" path="res://tiny_wizard/assets/art/drones/Scan.png" id="7_x2sdq"]
+[ext_resource type="Texture2D" uid="uid://c18pvc5xstpt" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE2.png" id="8_thof8"]
 [ext_resource type="Texture2D" uid="uid://bdna2ppob3rfk" path="res://tiny_wizard/assets/art/drones/Idle.png" id="9_0hyt2"]
+[ext_resource type="Texture2D" uid="uid://bmth6lpotc6v6" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE3.png" id="9_u4pih"]
+[ext_resource type="Texture2D" uid="uid://g35agb4v2s2a" path="res://tiny_wizard/assets/placeholder_art/enemies/drone/DRONEIDLE4.png" id="10_82lma"]
 [ext_resource type="AudioStream" uid="uid://b26y62x4fyfvb" path="res://tiny_wizard/assets/art/fx/HIT_1.wav" id="12_ob0uh"]
 [ext_resource type="AudioStream" uid="uid://duccl3x0fo3cp" path="res://tiny_wizard/assets/art/fx/HIT_2.wav" id="13_lxbyc"]
 [ext_resource type="AudioStream" uid="uid://c5e4o3h1a3lmg" path="res://tiny_wizard/assets/art/fx/HIT_3.wav" id="14_y2p45"]
@@ -28,64 +31,20 @@ acceleration = 0.4
 friction = 0.1
 impulse_force = 500.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0mv3a"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(0, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3hd2h"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(48, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1myoy"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(96, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0402y"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ygwf6"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ne6pf"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aqi6f"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(288, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_koudy"]
-atlas = ExtResource("7_x2sdq")
-region = Rect2(336, 0, 48, 48)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_xrf4e"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0mv3a")
+"texture": ExtResource("7_ece71")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3hd2h")
+"texture": ExtResource("8_thof8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1myoy")
+"texture": ExtResource("9_u4pih")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0402y")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ygwf6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ne6pf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aqi6f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_koudy")
+"texture": ExtResource("10_82lma")
 }],
 "loop": true,
 "name": &"default",
@@ -139,7 +98,7 @@ script = ExtResource("2_w4t8f")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" index="0"]
 position = Vector2(0, -60)
-scale = Vector2(3, 3)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xrf4e")
 autoplay = "default"
 metadata/_edit_lock_ = true

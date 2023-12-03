@@ -5,10 +5,10 @@
 [sub_resource type="SpriteFrames" id="SpriteFrames_tk0s7"]
 
 [node name="Pet" type="RemoteTransform2D"]
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.4, 0.4)
 remote_path = NodePath("Visual")
 script = ExtResource("1_u260o")
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]
-scale = Vector2(5, 5)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_tk0s7")

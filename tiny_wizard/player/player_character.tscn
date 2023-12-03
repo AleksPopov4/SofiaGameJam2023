@@ -33,7 +33,7 @@
 
 [sub_resource type="Resource" id="Resource_h2g7o"]
 script = ExtResource("5_mb7yt")
-max_speed = 300.0
+max_speed = 500.0
 acceleration = 0.4
 friction = 0.19
 impulse_force = 0.0
@@ -284,14 +284,17 @@ offset = Vector2(3.5, 1.5)
 
 [node name="Head" type="AnimatedSprite2D" parent="Visual" index="2"]
 visible = false
-position = Vector2(0, -40)
+position = Vector2(-25, -42.5)
 sprite_frames = SubResource("SpriteFrames_4hf5w")
 animation = &"shoot_0"
 speed_scale = 2.0
 
 [node name="DistanceWeapon" parent="Visual" index="3" instance=ExtResource("9_8ad45")]
-position = Vector2(0, -3.33333)
+position = Vector2(-17.5, -18.3333)
 holder_character = NodePath("../..")
+
+[node name="BulletSpawnPoint" parent="Visual/DistanceWeapon" index="0"]
+position = Vector2(17.5, 3.74999)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Visual" index="4"]
 libraries = {
@@ -331,11 +334,12 @@ scale = Vector2(1.66667, 1.66667)
 [node name="Pets" type="Node" parent="." index="7"]
 
 [node name="Drone" parent="Pets" index="0" node_paths=PackedStringArray("followPosition") instance=ExtResource("16_ocmd1")]
-visible = false
 followPosition = NodePath("../../PetPositions/Marker1")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer2D" parent="." index="8"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." index="8"]
 stream = SubResource("AudioStreamRandomizer_ca7wa")
-volume_db = 1.0
+volume_db = 20.0
 
 [connection signal="animation_finished" from="Visual/Head" to="Visual" method="_on_head_animation_finished"]
+
+[editable path="Visual/DistanceWeapon"]

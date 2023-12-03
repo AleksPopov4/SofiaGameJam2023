@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bqsaw7jghbxn4" path="res://top-down-shooter-core/bullets/bullet.tscn" id="1_v0j7v"]
 [ext_resource type="Script" path="res://tiny_wizard/player/weapon/bullet/arrow.gd" id="2_5y2tp"]
-[ext_resource type="Texture2D" uid="uid://bcv0ekbtt06po" path="res://tiny_wizard/assets/art/arrow.png" id="4_8iin3"]
-[ext_resource type="Texture2D" uid="uid://dl0qbyy8g7esj" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="4_ajvt1"]
+[ext_resource type="Texture2D" uid="uid://g0yimfx3wgwc" path="res://tiny_wizard/assets/art/arrow.png" id="4_8iin3"]
+[ext_resource type="Texture2D" uid="uid://boi0uhjm0bygt" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="4_ajvt1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ixgr"]
 atlas = ExtResource("4_8iin3")

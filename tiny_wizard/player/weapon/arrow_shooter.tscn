@@ -1,8 +1,21 @@
-[gd_scene load_steps=3 format=3 uid="uid://bqdmmt2bdsek2"]
+[gd_scene load_steps=6 format=3 uid="uid://bqdmmt2bdsek2"]
 
 [ext_resource type="PackedScene" uid="uid://cop8ouksmiyov" path="res://top-down-shooter-core/weapons/distance_weapon.tscn" id="1_0ty35"]
 [ext_resource type="PackedScene" uid="uid://bfb5p6vrxtur1" path="res://tiny_wizard/player/weapon/bullet/arrow.tscn" id="2_kki1l"]
+[ext_resource type="AudioStream" uid="uid://rr2glibm0qce" path="res://tiny_wizard/assets/SOUNDS/SHOOT_1.wav" id="3_p7dfq"]
+[ext_resource type="AudioStream" uid="uid://2knn7ev25211" path="res://tiny_wizard/assets/SOUNDS/SHOOT_2.wav" id="4_m8wvo"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0ah5x"]
+streams_count = 2
+stream_0/stream = ExtResource("3_p7dfq")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("4_m8wvo")
+stream_1/weight = 1.0
 
 [node name="DistanceWeapon" instance=ExtResource("1_0ty35")]
 shoot_delay = 0.4
 bullet_scene = ExtResource("2_kki1l")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." index="1"]
+stream = SubResource("AudioStreamRandomizer_0ah5x")
+volume_db = 1.0

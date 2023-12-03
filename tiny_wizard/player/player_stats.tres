@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1_fpjwe")
-max_life = 2
+max_life = 10

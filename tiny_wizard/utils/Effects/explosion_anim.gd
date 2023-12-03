@@ -18,4 +18,10 @@ func _on_area_2d_body_entered(body):
 
 func _on_animation_changed():
 	if animation == "explosion":
+		$AudioStreamPlayer2D.play()
 		$Area2D/CollisionShape2D.set_deferred("disabled", false)
+
+
+func _on_animation_finished():
+	if animation == "explosion":
+		queue_free()

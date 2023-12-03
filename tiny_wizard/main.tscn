@@ -152,5 +152,6 @@ inventory = ExtResource("14_ui8tp")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_4o8u3")
+volume_db = 24.0
 
 [connection signal="shoot" from="Character" to="Character/Visual/DistanceWeapon" method="shoot"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://cnoc26x8qgyyw"]
+[gd_scene load_steps=30 format=3 uid="uid://cnoc26x8qgyyw"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_5wxj1"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_72r4n"]
@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://c81dr52jie1dv" path="res://tiny_wizard/enemies/red_fly/red_fly_weapon.tscn" id="7_g7bvv"]
 [ext_resource type="Texture2D" uid="uid://ciqvebdbig4pf" path="res://tiny_wizard/assets/art/drones/Scan.png" id="7_x2sdq"]
 [ext_resource type="Texture2D" uid="uid://bdna2ppob3rfk" path="res://tiny_wizard/assets/art/drones/Idle.png" id="9_0hyt2"]
+[ext_resource type="AudioStream" uid="uid://b26y62x4fyfvb" path="res://tiny_wizard/assets/art/fx/HIT_1.wav" id="12_ob0uh"]
+[ext_resource type="AudioStream" uid="uid://duccl3x0fo3cp" path="res://tiny_wizard/assets/art/fx/HIT_2.wav" id="13_lxbyc"]
+[ext_resource type="AudioStream" uid="uid://c5e4o3h1a3lmg" path="res://tiny_wizard/assets/art/fx/HIT_3.wav" id="14_y2p45"]
 
 [sub_resource type="Resource" id="Resource_xpmbt"]
 resource_local_to_scene = true
@@ -98,6 +101,16 @@ radius = 23.5702
 [sub_resource type="CircleShape2D" id="CircleShape2D_ohs36"]
 radius = 170.008
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5q6tf"]
+random_pitch = 2.0
+streams_count = 3
+stream_0/stream = ExtResource("12_ob0uh")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("13_lxbyc")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("14_y2p45")
+stream_2/weight = 1.0
+
 [node name="EnemyDrone" groups=["enemy"] instance=ExtResource("1_5wxj1")]
 process_mode = 4
 y_sort_enabled = true
@@ -172,6 +185,9 @@ offset_top = -146.667
 offset_right = 101.0
 offset_bottom = -130.667
 text = "PRESS 'E' TO HACK"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="." index="8"]
+stream = SubResource("AudioStreamRandomizer_5q6tf")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,10 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://clrh7n7dsc2nj"]
+[gd_scene load_steps=15 format=3 uid="uid://clrh7n7dsc2nj"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
 [ext_resource type="PackedScene" uid="uid://8gachgsj3jdx" path="res://tiny_wizard/enemies/red_fly/red_fly.tscn" id="2_rc3dn"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_3ixsu"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="4_iprd5"]
-[ext_resource type="PackedScene" uid="uid://ch5dnqr8q5qdy" path="res://tiny_wizard/items/pickable_bomb/pickable_bomb.tscn" id="4_oxxg5"]
 [ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="5_vvacy"]
 [ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="9_w7nt6"]
 
@@ -62,34 +61,46 @@ impulse_force = 0.0
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(196613, 0, 1, 262149, 196608, 2, 327685, 0, 3, 327686, 196608, 0, 196614, 196608, 0, 196617, 65536, 0, 327689, 65536, 0, 196618, 131072, 1, 262154, 196608, 2, 327690, 131072, 3)
-
 [node name="RedFly" parent="Enemies" index="0" instance=ExtResource("2_rc3dn")]
-position = Vector2(506, 484)
+position = Vector2(371, 399)
 character_stats = SubResource("Resource_0ekum")
 physics_stats = SubResource("Resource_fq4o8")
 
 [node name="RedFly2" parent="Enemies" index="1" instance=ExtResource("2_rc3dn")]
-position = Vector2(547, 316)
+position = Vector2(625, 404)
 character_stats = SubResource("Resource_qg7cq")
 physics_stats = SubResource("Resource_3ove0")
 
 [node name="Charger" parent="Enemies" index="2" instance=ExtResource("5_vvacy")]
-position = Vector2(274, 592)
+position = Vector2(245, 611)
 character_stats = SubResource("Resource_leef4")
 physics_stats = SubResource("Resource_boyjb")
 
 [node name="Charger2" parent="Enemies" index="3" instance=ExtResource("5_vvacy")]
-position = Vector2(686, 616)
+position = Vector2(546, 613)
 character_stats = SubResource("Resource_cqksi")
 physics_stats = SubResource("Resource_g8hfw")
 
-[node name="PickableBomb2" parent="." index="7" instance=ExtResource("4_oxxg5")]
-position = Vector2(513, 271)
+[node name="Barrel" parent="." index="7" instance=ExtResource("9_w7nt6")]
+position = Vector2(380, 534)
 
-[node name="Barrel" parent="." index="8" instance=ExtResource("9_w7nt6")]
-position = Vector2(474, 369)
+[node name="Barrel2" parent="." index="8" instance=ExtResource("9_w7nt6")]
+position = Vector2(379, 618)
 
-[node name="Barrel2" parent="." index="9" instance=ExtResource("9_w7nt6")]
-position = Vector2(545, 369)
+[node name="Barrel3" parent="." index="9" instance=ExtResource("9_w7nt6")]
+position = Vector2(231, 348)
+
+[node name="Barrel4" parent="." index="10" instance=ExtResource("9_w7nt6")]
+position = Vector2(232, 431)
+
+[node name="Barrel5" parent="." index="11" instance=ExtResource("9_w7nt6")]
+position = Vector2(507, 344)
+
+[node name="Barrel6" parent="." index="12" instance=ExtResource("9_w7nt6")]
+position = Vector2(506, 428)
+
+[node name="Barrel7" parent="." index="13" instance=ExtResource("9_w7nt6")]
+position = Vector2(708, 534)
+
+[node name="Barrel8" parent="." index="14" instance=ExtResource("9_w7nt6")]
+position = Vector2(707, 619)

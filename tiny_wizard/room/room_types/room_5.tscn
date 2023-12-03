@@ -47,21 +47,28 @@ impulse_force = 0.0
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(327689, 0, 3, 262153, 0, 1, 327690, 65536, 3, 262154, 65536, 1, 327691, 131072, 3, 262155, 131072, 1, 262149, 196608, 1, 262147, 196608, 1, 327684, 131072, 0, 327683, 0, 3, 327685, 131072, 3)
-
 [node name="Charger" parent="Enemies" index="0" instance=ExtResource("2_kkm1m")]
-position = Vector2(203, 612)
+position = Vector2(194, 571)
 character_stats = SubResource("Resource_d3xyn")
 physics_stats = SubResource("Resource_hvchy")
 
 [node name="Charger2" parent="Enemies" index="1" instance=ExtResource("2_kkm1m")]
-position = Vector2(497, 509)
+position = Vector2(505, 561)
 character_stats = SubResource("Resource_h267k")
 physics_stats = SubResource("Resource_x2e1f")
 
 [node name="Charger3" parent="Enemies" index="2" instance=ExtResource("2_kkm1m")]
-position = Vector2(813, 554)
+position = Vector2(816, 566)
+character_stats = SubResource("Resource_pa2wi")
+physics_stats = SubResource("Resource_8jlds")
+
+[node name="Charger4" parent="Enemies" index="3" instance=ExtResource("2_kkm1m")]
+position = Vector2(657, 397)
+character_stats = SubResource("Resource_pa2wi")
+physics_stats = SubResource("Resource_8jlds")
+
+[node name="Charger5" parent="Enemies" index="4" instance=ExtResource("2_kkm1m")]
+position = Vector2(332, 397)
 character_stats = SubResource("Resource_pa2wi")
 physics_stats = SubResource("Resource_8jlds")
 

@@ -19,6 +19,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vpkbv")
 
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
 [node name="First" type="Node2D" parent="."]
 
 [node name="TextureRect" type="TextureRect" parent="First"]
@@ -37,10 +46,10 @@ position = Vector2(-5, -98)
 [node name="TextureRect" type="TextureRect" parent="Second"]
 modulate = Color(1, 1, 1, 0)
 offset_left = -3.0
-offset_top = 105.0
+offset_top = 106.0
 offset_right = 966.0
-offset_bottom = 462.0
-scale = Vector2(1.053, 0.75)
+offset_bottom = 463.0
+scale = Vector2(1.053, 0.755)
 texture = ExtResource("4_if0o2")
 
 [node name="Dialogue" parent="Second" instance=ExtResource("3_00a6a")]
@@ -50,10 +59,10 @@ position = Vector2(-5, 178)
 
 [node name="TextureRect" type="TextureRect" parent="Third"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -1.0
-offset_top = 378.0
-offset_right = 995.0
-offset_bottom = 756.0
+offset_left = -4.0
+offset_top = 373.0
+offset_right = 992.0
+offset_bottom = 751.0
 scale = Vector2(1.025, 0.62)
 texture = ExtResource("5_iqxk3")
 

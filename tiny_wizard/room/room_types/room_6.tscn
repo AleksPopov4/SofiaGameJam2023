@@ -50,32 +50,41 @@ impulse_force = 500.0
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(196611, 131072, 3, 131075, 131072, 1, 131074, 0, 1, 196610, 0, 3, 327682, 0, 1, 393218, 0, 3, 393219, 131072, 3, 327683, 131072, 1, 196614, 196608, 1, 262150, 196608, 2, 327686, 196608, 3, 196617, 196608, 1, 262153, 196608, 2, 327689, 196608, 3, 131084, 0, 1, 196620, 0, 3, 196621, 131072, 3, 131085, 131072, 1, 327692, 0, 1, 393228, 0, 3, 393229, 131072, 3, 327693, 131072, 1)
-
 [node name="BombEnemy" parent="Enemies" index="0" instance=ExtResource("2_5vhe4")]
-position = Vector2(535, 128)
+position = Vector2(515, 424)
 
-[node name="RedFly" parent="Enemies" index="1" instance=ExtResource("3_7u7tu")]
-position = Vector2(336, 232)
+[node name="BombEnemy2" parent="Enemies" index="1" instance=ExtResource("2_5vhe4")]
+position = Vector2(514, 562)
+
+[node name="BombEnemy3" parent="Enemies" index="2" instance=ExtResource("2_5vhe4")]
+position = Vector2(513, 292)
+
+[node name="RedFly" parent="Enemies" index="3" instance=ExtResource("3_7u7tu")]
+position = Vector2(679, 452)
 character_stats = SubResource("Resource_3h8km")
 physics_stats = SubResource("Resource_wol4w")
 
-[node name="Charger" parent="Enemies" index="2" instance=ExtResource("6_r8ioo")]
-position = Vector2(813, 133)
+[node name="Charger" parent="Enemies" index="4" instance=ExtResource("6_r8ioo")]
+position = Vector2(261, 621)
 character_stats = SubResource("Resource_fqcjm")
 physics_stats = SubResource("Resource_anfnl")
 
-[node name="RedFly2" parent="Enemies" index="3" instance=ExtResource("3_7u7tu")]
-position = Vector2(551, 256)
+[node name="RedFly2" parent="Enemies" index="5" instance=ExtResource("3_7u7tu")]
+position = Vector2(374, 447)
 character_stats = SubResource("Resource_obeb7")
 physics_stats = SubResource("Resource_ojfwp")
 
 [node name="HalfHeart" parent="." index="7" instance=ExtResource("9_i0ahe")]
-position = Vector2(829, 306)
+position = Vector2(824, 591)
 
 [node name="Barrel" parent="." index="8" instance=ExtResource("10_biuaq")]
-position = Vector2(716, 185)
+position = Vector2(676, 335)
 
 [node name="Barrel2" parent="." index="9" instance=ExtResource("10_biuaq")]
-position = Vector2(330, 141)
+position = Vector2(379, 335)
+
+[node name="Barrel3" parent="." index="10" instance=ExtResource("10_biuaq")]
+position = Vector2(383, 511)
+
+[node name="Barrel4" parent="." index="11" instance=ExtResource("10_biuaq")]
+position = Vector2(678, 509)

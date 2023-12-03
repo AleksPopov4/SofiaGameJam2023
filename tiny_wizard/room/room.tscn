@@ -1,12 +1,12 @@
 [gd_scene load_steps=18 format=3 uid="uid://de3l1l1odllgl"]
 
-[ext_resource type="Texture2D" uid="uid://cvaxnmh7x6ow0" path="res://tiny_wizard/assets/art/stage_01B.png" id="2_bt6kp"]
+[ext_resource type="Texture2D" uid="uid://qs5tstspwrfq" path="res://tiny_wizard/assets/art/stage_01B.png" id="2_bt6kp"]
 [ext_resource type="Script" path="res://tiny_wizard/room/room.gd" id="2_xgkvw"]
-[ext_resource type="Texture2D" uid="uid://bc7trg2j282ns" path="res://tiny_wizard/assets/placeholder_art/dooooors2/down_open.png" id="3_bnvxn"]
-[ext_resource type="Texture2D" uid="uid://8gfb3ct58nm4" path="res://tiny_wizard/assets/placeholder_art/dooooors2/left-open.png" id="4_y5hu6"]
-[ext_resource type="Texture2D" uid="uid://djs2tgymhex4f" path="res://tiny_wizard/assets/placeholder_art/dooooors2/right_open.png" id="5_sd2e7"]
-[ext_resource type="Texture2D" uid="uid://bjcgdywn71aws" path="res://tiny_wizard/assets/placeholder_art/dooooors2/up_open.png" id="6_mbnpx"]
-[ext_resource type="Texture2D" uid="uid://onhtfb1urxvw" path="res://tiny_wizard/assets/art/hole_tileset.png" id="7_lwcn3"]
+[ext_resource type="Texture2D" uid="uid://bcc84cyen2jmo" path="res://tiny_wizard/assets/placeholder_art/dooooors2/down_open.png" id="3_bnvxn"]
+[ext_resource type="Texture2D" uid="uid://c4qwy0t3yy030" path="res://tiny_wizard/assets/placeholder_art/dooooors2/left-open.png" id="4_y5hu6"]
+[ext_resource type="Texture2D" uid="uid://b4xsf12ws827m" path="res://tiny_wizard/assets/placeholder_art/dooooors2/right_open.png" id="5_sd2e7"]
+[ext_resource type="Texture2D" uid="uid://b5hva1j2y62or" path="res://tiny_wizard/assets/placeholder_art/dooooors2/up_open.png" id="6_mbnpx"]
+[ext_resource type="Texture2D" uid="uid://bkt2ph0vbuqft" path="res://tiny_wizard/assets/art/hole_tileset.png" id="7_lwcn3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5api5"]
 size = Vector2(105, 8)

@@ -1,10 +1,14 @@
-[gd_scene load_steps=16 format=3 uid="uid://d01c1dqufo578"]
+[gd_scene load_steps=18 format=3 uid="uid://d01c1dqufo578"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
+[ext_resource type="Texture2D" uid="uid://7mcc6v57088x" path="res://tiny_wizard/assets/art/rooms/stage_03.png" id="2_qov70"]
 [ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="4_p2p1n"]
 [ext_resource type="PackedScene" uid="uid://cnoc26x8qgyyw" path="res://tiny_wizard/enemies/black_fly/black_fly.tscn" id="7_5ujl4"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="8_ninht"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="9_6yuyk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7lm8"]
+size = Vector2(293, 134)
 
 [sub_resource type="Resource" id="Resource_yloqm"]
 resource_local_to_scene = true
@@ -73,37 +77,47 @@ impulse_force = 500.0
 
 [node name="Room" instance=ExtResource("1_o627n")]
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(327685, 0, 0, 131077, 0, 0)
+[node name="RoomWalls" parent="." index="0"]
+texture = ExtResource("2_qov70")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="RoomWalls" index="5"]
+position = Vector2(306, 370)
+collision_mask = 11
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="RoomWalls/StaticBody2D2" index="0"]
+position = Vector2(211.5, 92)
+shape = SubResource("RectangleShape2D_y7lm8")
 
 [node name="BlackFly" parent="Enemies" index="0" instance=ExtResource("7_5ujl4")]
-position = Vector2(515, 432)
+position = Vector2(279, 589)
 character_stats = SubResource("Resource_yloqm")
 physics_stats = SubResource("Resource_6453l")
 
 [node name="BlackFly2" parent="Enemies" index="1" instance=ExtResource("7_5ujl4")]
-position = Vector2(298, 237)
+position = Vector2(282, 338)
 character_stats = SubResource("Resource_wn5vi")
 physics_stats = SubResource("Resource_vg3c0")
 
 [node name="BlackFly3" parent="Enemies" index="2" instance=ExtResource("7_5ujl4")]
-position = Vector2(783, 148)
+position = Vector2(511, 333)
 character_stats = SubResource("Resource_jdsks")
 physics_stats = SubResource("Resource_v85ja")
 
 [node name="BlackFly4" parent="Enemies" index="3" instance=ExtResource("7_5ujl4")]
-position = Vector2(625, 232)
+position = Vector2(760, 324)
 character_stats = SubResource("Resource_c3r0d")
 physics_stats = SubResource("Resource_6sh7p")
 
 [node name="BlackFly5" parent="Enemies" index="4" instance=ExtResource("7_5ujl4")]
-position = Vector2(821, 359)
+position = Vector2(761, 590)
 character_stats = SubResource("Resource_7u3cb")
 physics_stats = SubResource("Resource_s16om")
 
 [node name="Barrel" parent="." index="7" instance=ExtResource("4_p2p1n")]
-position = Vector2(774, 290)
-metadata/_edit_lock_ = true
+position = Vector2(603, 258)
 
-[node name="Barrel3" parent="." index="8" instance=ExtResource("4_p2p1n")]
-position = Vector2(827, 544)
+[node name="Barrel2" parent="." index="8" instance=ExtResource("4_p2p1n")]
+position = Vector2(374, 623)
+
+[node name="Barrel3" parent="." index="9" instance=ExtResource("4_p2p1n")]
+position = Vector2(604, 344)

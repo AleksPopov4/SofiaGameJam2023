@@ -51,19 +51,28 @@ custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 text = "Quit"
 
-[node name="Label" type="Label" parent="."]
+[node name="GameJamLabel" type="Label" parent="."]
 layout_mode = 0
-offset_left = 16.0
-offset_top = -5.0
-offset_right = 706.0
-offset_bottom = 221.0
-theme_override_font_sizes/font_size = 45
+offset_left = 470.0
+offset_top = 724.0
+offset_right = 1093.0
+offset_bottom = 847.0
+theme_override_font_sizes/font_size = 30
 text = "Sofia Game Jam 2023
 
 
-Lost Hope"
+"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GameTitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 76.0
+offset_right = 476.0
+offset_bottom = 170.0
+theme_override_font_sizes/font_size = 70
+text = "Lost Hope"
 
 [connection signal="pressed" from="VBoxContainer/MarginContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MarginContainer2/QuitButton" to="." method="_on_quit_button_pressed"]

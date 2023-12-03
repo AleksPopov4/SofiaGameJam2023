@@ -65,7 +65,7 @@ position = Vector2(2044, 800)
 position = Vector2(2048, 0)
 
 [node name="Room_1_-1" parent="Rooms" instance=ExtResource("7_mobuj")]
-position = Vector2(1024, -800)
+position = Vector2(1023, -800)
 
 [node name="Room6" parent="Rooms" instance=ExtResource("8_076cv")]
 position = Vector2(1024, 2400)

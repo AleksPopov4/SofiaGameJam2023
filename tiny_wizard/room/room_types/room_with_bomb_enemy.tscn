@@ -35,7 +35,7 @@ position = Vector2(593, 406)
 position = Vector2(157, 420)
 
 [node name="Barrel2" parent="." index="7" instance=ExtResource("3_xi3qc")]
-position = Vector2(699, 305)
+position = Vector2(719, 265)
 
 [node name="Barrel3" parent="." index="8" instance=ExtResource("3_xi3qc")]
-position = Vector2(351, 298)
+position = Vector2(238, 553)

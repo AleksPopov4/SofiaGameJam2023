@@ -1,10 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://cny2yyynrb4qo"]
+[gd_scene load_steps=16 format=3 uid="uid://cny2yyynrb4qo"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
 [ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="2_kkm1m"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_mcrv6"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="4_6fi25"]
-[ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="8_1wcbl"]
+[ext_resource type="PackedScene" uid="uid://cdb6il7uu0i7v" path="res://tiny_wizard/items/hearts/half_shield.tscn" id="5_lmvxf"]
 
 [sub_resource type="Resource" id="Resource_d3xyn"]
 resource_local_to_scene = true
@@ -45,6 +45,32 @@ acceleration = 1.0
 friction = 0.5
 impulse_force = 0.0
 
+[sub_resource type="Resource" id="Resource_7c1mg"]
+resource_local_to_scene = true
+script = ExtResource("3_mcrv6")
+max_life = 60
+
+[sub_resource type="Resource" id="Resource_lqgn1"]
+resource_local_to_scene = true
+script = ExtResource("4_6fi25")
+max_speed = 90.0
+acceleration = 1.0
+friction = 0.5
+impulse_force = 0.0
+
+[sub_resource type="Resource" id="Resource_m7so7"]
+resource_local_to_scene = true
+script = ExtResource("3_mcrv6")
+max_life = 60
+
+[sub_resource type="Resource" id="Resource_1dmd5"]
+resource_local_to_scene = true
+script = ExtResource("4_6fi25")
+max_speed = 90.0
+acceleration = 1.0
+friction = 0.5
+impulse_force = 0.0
+
 [node name="Room" instance=ExtResource("1_43kv8")]
 
 [node name="Charger" parent="Enemies" index="0" instance=ExtResource("2_kkm1m")]
@@ -64,13 +90,13 @@ physics_stats = SubResource("Resource_8jlds")
 
 [node name="Charger4" parent="Enemies" index="3" instance=ExtResource("2_kkm1m")]
 position = Vector2(657, 397)
-character_stats = SubResource("Resource_pa2wi")
-physics_stats = SubResource("Resource_8jlds")
+character_stats = SubResource("Resource_7c1mg")
+physics_stats = SubResource("Resource_lqgn1")
 
 [node name="Charger5" parent="Enemies" index="4" instance=ExtResource("2_kkm1m")]
 position = Vector2(332, 397)
-character_stats = SubResource("Resource_pa2wi")
-physics_stats = SubResource("Resource_8jlds")
+character_stats = SubResource("Resource_m7so7")
+physics_stats = SubResource("Resource_1dmd5")
 
-[node name="HalfHeart" parent="." index="7" instance=ExtResource("8_1wcbl")]
-position = Vector2(293, 312)
+[node name="HalfShield" parent="." index="7" instance=ExtResource("5_lmvxf")]
+position = Vector2(865, 259)

@@ -1,6 +1,7 @@
-[gd_scene load_steps=13 format=3 uid="uid://clrh7n7dsc2nj"]
+[gd_scene load_steps=18 format=3 uid="uid://clrh7n7dsc2nj"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
+[ext_resource type="Texture2D" uid="uid://d0ee8ovcd2d35" path="res://tiny_wizard/assets/art/rooms/stage_02.png" id="2_ydw8p"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_3ixsu"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="4_iprd5"]
 [ext_resource type="PackedScene" uid="uid://cnoc26x8qgyyw" path="res://tiny_wizard/enemies/black_fly/black_fly.tscn" id="5_01evn"]
@@ -46,7 +47,36 @@ acceleration = 0.4
 friction = 0.1
 impulse_force = 500.0
 
+[sub_resource type="Resource" id="Resource_6m6j7"]
+resource_local_to_scene = true
+script = ExtResource("3_3ixsu")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_l8rga"]
+resource_local_to_scene = true
+script = ExtResource("4_iprd5")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
+[sub_resource type="Resource" id="Resource_021j0"]
+resource_local_to_scene = true
+script = ExtResource("3_3ixsu")
+max_life = 50
+
+[sub_resource type="Resource" id="Resource_kvx77"]
+resource_local_to_scene = true
+script = ExtResource("4_iprd5")
+max_speed = 75.0
+acceleration = 0.4
+friction = 0.1
+impulse_force = 500.0
+
 [node name="Room" instance=ExtResource("1_43kv8")]
+
+[node name="RoomWalls" parent="." index="0"]
+texture = ExtResource("2_ydw8p")
 
 [node name="Charger" parent="Enemies" index="0" instance=ExtResource("5_vvacy")]
 position = Vector2(245, 611)
@@ -65,13 +95,13 @@ physics_stats = SubResource("Resource_25eme")
 
 [node name="EnemyDrone2" parent="Enemies" index="3" instance=ExtResource("5_01evn")]
 position = Vector2(780, 346)
-character_stats = SubResource("Resource_2okx6")
-physics_stats = SubResource("Resource_25eme")
+character_stats = SubResource("Resource_6m6j7")
+physics_stats = SubResource("Resource_l8rga")
 
 [node name="EnemyDrone3" parent="Enemies" index="4" instance=ExtResource("5_01evn")]
 position = Vector2(613, 346)
-character_stats = SubResource("Resource_2okx6")
-physics_stats = SubResource("Resource_25eme")
+character_stats = SubResource("Resource_021j0")
+physics_stats = SubResource("Resource_kvx77")
 
 [node name="Barrel" parent="." index="7" instance=ExtResource("9_w7nt6")]
 position = Vector2(380, 534)

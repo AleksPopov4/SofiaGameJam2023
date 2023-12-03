@@ -1,12 +1,21 @@
 [gd_scene load_steps=3 format=3 uid="uid://c70wougnmqni2"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
-[ext_resource type="Texture2D" uid="uid://7mcc6v57088x" path="res://tiny_wizard/assets/art/rooms/stage_03.png" id="2_suuxp"]
+[ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="2_f4hfr"]
 
 [node name="Room" instance=ExtResource("1_o627n")]
 
-[node name="RoomWalls" parent="." index="0"]
-texture = ExtResource("2_suuxp")
-
 [node name="TileMap" parent="." index="5"]
 position = Vector2(8, 25)
+
+[node name="Spike" parent="Enemies" index="0" instance=ExtResource("2_f4hfr")]
+position = Vector2(248, 316)
+
+[node name="Spike2" parent="Enemies" index="1" instance=ExtResource("2_f4hfr")]
+position = Vector2(761, 316)
+
+[node name="Spike3" parent="Enemies" index="2" instance=ExtResource("2_f4hfr")]
+position = Vector2(250, 536)
+
+[node name="Spike4" parent="Enemies" index="3" instance=ExtResource("2_f4hfr")]
+position = Vector2(751, 549)

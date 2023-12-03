@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cxl7rbtvsb5nc"]
+[gd_scene load_steps=29 format=3 uid="uid://cxl7rbtvsb5nc"]
 
 [ext_resource type="Script" path="res://tiny_wizard/tiny_wizard_main.gd" id="1_5rjdy"]
 [ext_resource type="PackedScene" uid="uid://bnuih6qfwgu2p" path="res://tiny_wizard/player/player_character.tscn" id="2_5wjcq"]
@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
 [ext_resource type="FontFile" uid="uid://eimwl2mms2es" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="11_urlpb"]
 [ext_resource type="PackedScene" uid="uid://dbvt63dreirct" path="res://tiny_wizard/room/room_types/room_9.tscn" id="12_2njgv"]
+[ext_resource type="PackedScene" path="res://tiny_wizard/fallen_drone.tscn" id="12_du8tv"]
 [ext_resource type="PackedScene" uid="uid://c45gqa1w6c20d" path="res://tiny_wizard/gui/gui.tscn" id="13_ucw2f"]
 [ext_resource type="PackedScene" uid="uid://cgssts2jpq55i" path="res://tiny_wizard/room/room_types/room_with_bomb_enemy.tscn" id="13_unw7v"]
 [ext_resource type="PackedScene" uid="uid://d01c1dqufo578" path="res://tiny_wizard/room/room_types/room_1.tscn" id="14_cw4nu"]
@@ -59,6 +60,9 @@ position = Vector2(2048, -800)
 
 [node name="Room2" parent="Rooms" instance=ExtResource("4_dpuob")]
 position = Vector2(1024, 1600)
+
+[node name="FallenDrone" parent="Rooms/Room2" instance=ExtResource("12_du8tv")]
+position = Vector2(611, 421)
 
 [node name="Room3" parent="Rooms" instance=ExtResource("5_p25wi")]
 position = Vector2(2044, 800)
@@ -120,6 +124,9 @@ DEFEAT THE BOSS!"
 label_settings = SubResource("LabelSettings_u3mlp")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="FallenDrone" parent="Rooms/Room_0_1" instance=ExtResource("12_du8tv")]
+position = Vector2(500, 422)
 
 [node name="Room_1_0" parent="Rooms" instance=ExtResource("14_cw4nu")]
 position = Vector2(1024, 0)

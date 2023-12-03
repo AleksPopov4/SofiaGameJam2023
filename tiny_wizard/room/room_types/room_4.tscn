@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cd08el6bo8qe2" path="res://tiny_wizard/assets/art/fx/flame1.png" id="4_1xj5l"]
 [ext_resource type="Texture2D" uid="uid://c766y74a5dcc3" path="res://tiny_wizard/assets/art/fx/flame2.png" id="5_072qo"]
 [ext_resource type="Texture2D" uid="uid://bytehgy4v04jh" path="res://tiny_wizard/assets/art/fx/flame3.png" id="6_2otga"]
-[ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="6_igtnt"]
+[ext_resource type="PackedScene" uid="uid://cdb6il7uu0i7v" path="res://tiny_wizard/items/hearts/half_shield.tscn" id="7_w6b2k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3v2ti"]
 animations = [{
@@ -29,12 +29,12 @@ animations = [{
 [node name="RoomWalls" parent="." index="0"]
 texture = ExtResource("2_4w5fd")
 
-[node name="HalfHeart" parent="." index="7" instance=ExtResource("6_igtnt")]
-position = Vector2(368, 264)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="8"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="7"]
 position = Vector2(514.078, 356.083)
 scale = Vector2(1.61161, 1.80675)
 sprite_frames = SubResource("SpriteFrames_3v2ti")
 autoplay = "default"
 frame_progress = 0.901275
+
+[node name="HalfShield" parent="." index="8" instance=ExtResource("7_w6b2k")]
+position = Vector2(375, 264)

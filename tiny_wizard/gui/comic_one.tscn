@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c74tkinnw0j6a" path="res://tiny_wizard/assets/art/comic/Intro_1.png" id="1_po0i6"]
 [ext_resource type="Script" path="res://tiny_wizard/gui/comic_one.gd" id="1_tlgwe"]
 [ext_resource type="Texture2D" uid="uid://yf6yfgskddb0" path="res://tiny_wizard/assets/art/comic/Intro_2.png" id="4_6r2x3"]
-[ext_resource type="Texture2D" uid="uid://8jdm12vj41xg" path="res://tiny_wizard/assets/art/comic/Intro_3.png" id="5_oxcde"]
+[ext_resource type="Texture2D" uid="uid://bt02dfyk0qis1" path="res://tiny_wizard/assets/art/comic/Intro_3.png" id="5_oxcde"]
 
 [node name="Comic" type="Control"]
 layout_mode = 3
@@ -36,11 +36,11 @@ position = Vector2(-5, -98)
 
 [node name="TextureRect" type="TextureRect" parent="Second"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -3.0
+offset_left = -2.0
 offset_top = 107.0
-offset_right = 966.0
+offset_right = 967.0
 offset_bottom = 464.0
-scale = Vector2(1.06, 0.75)
+scale = Vector2(1.052, 0.75)
 texture = ExtResource("4_6r2x3")
 
 [node name="Dialogue" parent="Second" instance=ExtResource("1_1nna4")]
@@ -50,11 +50,11 @@ position = Vector2(-5, 178)
 
 [node name="TextureRect" type="TextureRect" parent="Third"]
 modulate = Color(1, 1, 1, 0)
-offset_left = -5.0
-offset_top = 363.0
-offset_right = 991.0
-offset_bottom = 741.0
-scale = Vector2(1.027, 0.66)
+offset_left = -1.0
+offset_top = 378.0
+offset_right = 995.0
+offset_bottom = 756.0
+scale = Vector2(1.025, 0.62)
 texture = ExtResource("5_oxcde")
 
 [node name="Dialogue" parent="Third" instance=ExtResource("1_1nna4")]

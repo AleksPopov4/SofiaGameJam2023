@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://cxl7rbtvsb5nc"]
+[gd_scene load_steps=31 format=3 uid="uid://cxl7rbtvsb5nc"]
 
 [ext_resource type="Script" path="res://tiny_wizard/tiny_wizard_main.gd" id="1_5rjdy"]
 [ext_resource type="PackedScene" uid="uid://bnuih6qfwgu2p" path="res://tiny_wizard/player/player_character.tscn" id="2_5wjcq"]
@@ -9,10 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://bog1ldcsq4qxe" path="res://tiny_wizard/room/room_types/room_6.tscn" id="6_nh7qh"]
 [ext_resource type="PackedScene" uid="uid://cny2yyynrb4qo" path="res://tiny_wizard/room/room_types/room_5.tscn" id="7_mobuj"]
 [ext_resource type="PackedScene" uid="uid://bs2vw66dejdbp" path="res://tiny_wizard/room/room_types/room_7.tscn" id="8_076cv"]
-[ext_resource type="FontFile" uid="uid://ct1lkv3qift4h" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
-[ext_resource type="FontFile" uid="uid://eimwl2mms2es" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="11_urlpb"]
+[ext_resource type="FontFile" uid="uid://djhxwwy0q4in0" path="res://tiny_wizard/assets/fonts/HomelandItalic.ttf" id="10_qsbj3"]
+[ext_resource type="FontFile" uid="uid://dyeduvh53aw4a" path="res://tiny_wizard/assets/fonts/Pixel Square Bold10.ttf" id="11_urlpb"]
 [ext_resource type="PackedScene" uid="uid://dbvt63dreirct" path="res://tiny_wizard/room/room_types/room_9.tscn" id="12_2njgv"]
-[ext_resource type="PackedScene" path="res://tiny_wizard/fallen_drone.tscn" id="12_du8tv"]
+[ext_resource type="PackedScene" uid="uid://b0sur4ifnpmqv" path="res://tiny_wizard/fallen_drone.tscn" id="12_du8tv"]
 [ext_resource type="PackedScene" uid="uid://c45gqa1w6c20d" path="res://tiny_wizard/gui/gui.tscn" id="13_ucw2f"]
 [ext_resource type="PackedScene" uid="uid://cgssts2jpq55i" path="res://tiny_wizard/room/room_types/room_with_bomb_enemy.tscn" id="13_unw7v"]
 [ext_resource type="PackedScene" uid="uid://d01c1dqufo578" path="res://tiny_wizard/room/room_types/room_1.tscn" id="14_cw4nu"]
@@ -21,11 +21,12 @@
 [ext_resource type="PackedScene" uid="uid://ynvigkewd6wy" path="res://tiny_wizard/utils/screen_shake/screen_shake.tscn" id="15_3pcn1"]
 [ext_resource type="PackedScene" uid="uid://2v0721jcyyyw" path="res://tiny_wizard/room/room_types/room_health.tscn" id="15_gkfu8"]
 [ext_resource type="PackedScene" uid="uid://c70wougnmqni2" path="res://tiny_wizard/room/room_types/room_2.tscn" id="16_mqrf6"]
-[ext_resource type="AudioStream" uid="uid://b1bdkl70v4eln" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_1.wav" id="21_rndcn"]
-[ext_resource type="AudioStream" uid="uid://bvu47m413wuh1" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_7.wav" id="23_by2j2"]
-[ext_resource type="AudioStream" uid="uid://ceavflh4ifek1" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_3.wav" id="23_fbd7b"]
-[ext_resource type="AudioStream" uid="uid://m6up41vk83yi" path="res://tiny_wizard/assets/SOUNDS/other/MUSIC_CHILD_ROOM.wav" id="24_fqrip"]
-[ext_resource type="AudioStream" uid="uid://bl1n68lnomj0f" path="res://tiny_wizard/assets/SOUNDS/other/MUSIC_BOSS.wav" id="25_g2oc6"]
+[ext_resource type="PackedScene" uid="uid://n34r6hwb62n6" path="res://tiny_wizard/items/hearts/half_heart.tscn" id="17_me63l"]
+[ext_resource type="AudioStream" uid="uid://bdf44c6ne0b5s" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_1.wav" id="21_rndcn"]
+[ext_resource type="AudioStream" uid="uid://nie0gn8kadu4" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_7.wav" id="23_by2j2"]
+[ext_resource type="AudioStream" uid="uid://bllbwk4sa8kfo" path="res://tiny_wizard/assets/SOUNDS/atmosphere/ATM_ROOM_3.wav" id="23_fbd7b"]
+[ext_resource type="AudioStream" uid="uid://dbneqvf1ym08o" path="res://tiny_wizard/assets/SOUNDS/other/MUSIC_CHILD_ROOM.wav" id="24_fqrip"]
+[ext_resource type="AudioStream" uid="uid://cxa6akb0n251t" path="res://tiny_wizard/assets/SOUNDS/other/MUSIC_BOSS.wav" id="25_g2oc6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u3mlp"]
 font = ExtResource("11_urlpb")
@@ -41,6 +42,9 @@ stream_1/stream = ExtResource("23_fbd7b")
 stream_1/weight = 1.0
 stream_2/stream = ExtResource("23_by2j2")
 stream_2/weight = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwlxr"]
+size = Vector2(117.5, 113.5)
 
 [node name="TinyWizardDemo" type="Node2D"]
 y_sort_enabled = true
@@ -62,16 +66,16 @@ position = Vector2(2048, -800)
 position = Vector2(1024, 1600)
 
 [node name="FallenDrone" parent="Rooms/Room2" instance=ExtResource("12_du8tv")]
-position = Vector2(611, 421)
+position = Vector2(313, 416)
 
 [node name="Room3" parent="Rooms" instance=ExtResource("5_p25wi")]
-position = Vector2(2044, 800)
+position = Vector2(2048, 800)
 
 [node name="Room4" parent="Rooms" instance=ExtResource("6_nh7qh")]
-position = Vector2(2047, 0)
+position = Vector2(2048, 0)
 
 [node name="Room_1_-1" parent="Rooms" instance=ExtResource("7_mobuj")]
-position = Vector2(1023, -800)
+position = Vector2(1024, -800)
 
 [node name="Room6" parent="Rooms" instance=ExtResource("8_076cv")]
 position = Vector2(1024, 2400)
@@ -82,12 +86,11 @@ hide_left_door = true
 hide_up_door = true
 
 [node name="Label" type="Label" parent="Rooms/Room_0_0"]
-visible = false
 z_index = -1
 offset_left = 283.0
-offset_top = 233.0
+offset_top = 337.0
 offset_right = 746.0
-offset_bottom = 395.0
+offset_bottom = 499.0
 theme_override_colors/font_color = Color(0.0352941, 0.0313726, 0.113725, 1)
 theme_override_fonts/font = ExtResource("10_qsbj3")
 theme_override_font_sizes/font_size = 40
@@ -99,6 +102,12 @@ DEFEAT THE BOSS!"
 label_settings = SubResource("LabelSettings_u3mlp")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="FallenDrone" parent="Rooms/Room_0_0" instance=ExtResource("12_du8tv")]
+position = Vector2(218, 336)
+
+[node name="FallenDrone2" parent="Rooms/Room_0_0" instance=ExtResource("12_du8tv")]
+position = Vector2(640, -392)
 
 [node name="Room_0_1" parent="Rooms" instance=ExtResource("3_rkala")]
 position = Vector2(0, -800)
@@ -125,18 +134,24 @@ label_settings = SubResource("LabelSettings_u3mlp")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FallenDrone" parent="Rooms/Room_0_1" instance=ExtResource("12_du8tv")]
-position = Vector2(500, 422)
-
 [node name="Room_1_0" parent="Rooms" instance=ExtResource("14_cw4nu")]
 position = Vector2(1024, 0)
 hide_right_door = true
 
 [node name="Room_1_1" parent="Rooms" instance=ExtResource("16_mqrf6")]
-position = Vector2(1039, 854)
+position = Vector2(1024, 800)
 hide_right_door = true
 hide_down_door = true
 hide_left_door = true
+
+[node name="HalfHeart" parent="Rooms/Room_1_1" instance=ExtResource("17_me63l")]
+position = Vector2(376, 344)
+
+[node name="HalfHeart2" parent="Rooms/Room_1_1" instance=ExtResource("17_me63l")]
+position = Vector2(560, 464)
+
+[node name="HalfHeart3" parent="Rooms/Room_1_1" instance=ExtResource("17_me63l")]
+position = Vector2(616, 360)
 
 [node name="Room5" parent="Rooms" instance=ExtResource("12_2njgv")]
 position = Vector2(-1024, 0)
@@ -144,8 +159,17 @@ position = Vector2(-1024, 0)
 [node name="Room7" parent="Rooms" instance=ExtResource("13_unw7v")]
 position = Vector2(0, 800)
 
+[node name="HalfHeart" parent="Rooms/Room7" instance=ExtResource("17_me63l")]
+position = Vector2(328, 291)
+
+[node name="HalfHeart2" parent="Rooms/Room7" instance=ExtResource("17_me63l")]
+position = Vector2(632, 395)
+
 [node name="Room_chest" parent="Rooms" instance=ExtResource("14_ioby5")]
 position = Vector2(0, 1600)
+
+[node name="FallenDrone" parent="Rooms/Room_chest" instance=ExtResource("12_du8tv")]
+position = Vector2(248, 480)
 
 [node name="Room_health" parent="Rooms" instance=ExtResource("15_gkfu8")]
 position = Vector2(2048, 1600)
@@ -169,5 +193,51 @@ stream = ExtResource("24_fqrip")
 
 [node name="BossPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("25_g2oc6")
+
+[node name="collisions" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="collisions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2D"]
+position = Vector2(-969, 427)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="collisions"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(-510.75, 696)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(52, 1229)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(56, 2031)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(3021, 2032)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(3013, 1233)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(3013, 427)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(3013, -370)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(1540, -621)
+shape = SubResource("RectangleShape2D_jwlxr")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="collisions/StaticBody2D2"]
+position = Vector2(516, -617)
+shape = SubResource("RectangleShape2D_jwlxr")
 
 [connection signal="shoot" from="Character" to="Character/Visual/DistanceWeapon" method="shoot"]

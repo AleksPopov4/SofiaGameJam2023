@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://bs2vw66dejdbp"]
+[gd_scene load_steps=12 format=3 uid="uid://bs2vw66dejdbp"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
+[ext_resource type="Texture2D" uid="uid://cj661ghm8qf63" path="res://tiny_wizard/assets/art/rooms/stage_boss.png" id="2_rdbdx"]
 [ext_resource type="PackedScene" uid="uid://d3lttbxggaaem" path="res://tiny_wizard/enemies/tank/boss_tank.tscn" id="2_srcg3"]
 [ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="3_6wkg3"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_bk2rq"]
@@ -28,14 +29,17 @@ max_life = 100
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
+[node name="RoomWalls" parent="." index="0"]
+texture = ExtResource("2_rdbdx")
+
+[node name="UpDoor" parent="RoomWalls" index="3"]
+visible = false
+
 [node name="DownSpawnPoint" parent="." index="2"]
 position = Vector2(512, 493)
 
-[node name="TileMap" parent="." index="5"]
-layer_0/tile_data = PackedInt32Array(393230, 262144, 1, 131074, 262144, 1, 131084, 262144, 1, 458756, 262144, 1, 458762, 262144, 1)
-
 [node name="BossTank" parent="Enemies" index="0" instance=ExtResource("2_srcg3")]
-position = Vector2(516, 275)
+position = Vector2(514, 312)
 character_stats = SubResource("Resource_txd0e")
 
 [node name="Spike" parent="Enemies" index="1" instance=ExtResource("3_6wkg3")]

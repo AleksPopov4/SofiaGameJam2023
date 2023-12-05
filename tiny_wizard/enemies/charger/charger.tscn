@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bo65cnuyl6iv6"]
+[gd_scene load_steps=26 format=3 uid="uid://bo65cnuyl6iv6"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_aqklt"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="2_vyhu7"]
@@ -13,6 +13,9 @@
 [ext_resource type="Script" path="res://tiny_wizard/enemies/charger/Behavior.gd" id="9_evq2e"]
 [ext_resource type="PackedScene" uid="uid://cbx5e1m0wvfyn" path="res://top-down-shooter-core/character/behavior/behavior_modules/player_detector.tscn" id="10_mlkr8"]
 [ext_resource type="PackedScene" uid="uid://bexmgl51u6bpv" path="res://top-down-shooter-core/weapons/melee_weapon.tscn" id="11_kafym"]
+[ext_resource type="AudioStream" uid="uid://b26y62x4fyfvb" path="res://tiny_wizard/assets/art/fx/HIT_1.wav" id="14_v647h"]
+[ext_resource type="AudioStream" uid="uid://duccl3x0fo3cp" path="res://tiny_wizard/assets/art/fx/HIT_2.wav" id="15_icanb"]
+[ext_resource type="AudioStream" uid="uid://c5e4o3h1a3lmg" path="res://tiny_wizard/assets/art/fx/HIT_3.wav" id="16_jfa73"]
 
 [sub_resource type="Resource" id="Resource_l4q4c"]
 resource_local_to_scene = true
@@ -86,6 +89,15 @@ _data = {
 "charge": SubResource("Animation_vlin3")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_eymx1"]
+streams_count = 3
+stream_0/stream = ExtResource("14_v647h")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("15_icanb")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("16_jfa73")
+stream_2/weight = 1.0
+
 [node name="Charger" groups=["enemy"] instance=ExtResource("1_aqklt")]
 process_mode = 4
 y_sort_enabled = true
@@ -153,6 +165,9 @@ root_node = NodePath("../Visual/AnimatedSprite2D")
 libraries = {
 "": SubResource("AnimationLibrary_fw3t8")
 }
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="7"]
+stream = SubResource("AudioStreamRandomizer_eymx1")
 
 [connection signal="body_entered" from="Behavior/PlayerDetector" to="Behavior" method="_on_player_detector_body_entered"]
 [connection signal="animation_finished" from="AnimationPlayer" to="Behavior" method="_on_animation_player_animation_finished"]

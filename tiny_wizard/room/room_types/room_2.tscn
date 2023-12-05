@@ -1,7 +1,24 @@
-[gd_scene load_steps=3 format=3 uid="uid://c70wougnmqni2"]
+[gd_scene load_steps=8 format=3 uid="uid://c70wougnmqni2"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
 [ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="2_f4hfr"]
+[ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_r3yx1"]
+
+[sub_resource type="Resource" id="Resource_rjywi"]
+script = ExtResource("3_r3yx1")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_nyi4i"]
+script = ExtResource("3_r3yx1")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_fi1d5"]
+script = ExtResource("3_r3yx1")
+max_life = 100
+
+[sub_resource type="Resource" id="Resource_oph24"]
+script = ExtResource("3_r3yx1")
+max_life = 100
 
 [node name="Room" instance=ExtResource("1_o627n")]
 
@@ -10,12 +27,16 @@ position = Vector2(8, 25)
 
 [node name="Spike" parent="Enemies" index="0" instance=ExtResource("2_f4hfr")]
 position = Vector2(248, 316)
+character_stats = SubResource("Resource_rjywi")
 
 [node name="Spike2" parent="Enemies" index="1" instance=ExtResource("2_f4hfr")]
 position = Vector2(761, 316)
+character_stats = SubResource("Resource_nyi4i")
 
 [node name="Spike3" parent="Enemies" index="2" instance=ExtResource("2_f4hfr")]
 position = Vector2(250, 536)
+character_stats = SubResource("Resource_fi1d5")
 
 [node name="Spike4" parent="Enemies" index="3" instance=ExtResource("2_f4hfr")]
 position = Vector2(751, 549)
+character_stats = SubResource("Resource_oph24")

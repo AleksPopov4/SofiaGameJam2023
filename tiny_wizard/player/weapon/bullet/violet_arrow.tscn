@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bqsaw7jghbxn4" path="res://top-down-shooter-core/bullets/bullet.tscn" id="1_v0j7v"]
 [ext_resource type="Script" path="res://tiny_wizard/player/weapon/bullet/arrow.gd" id="2_5y2tp"]
-[ext_resource type="Texture2D" uid="uid://dl0qbyy8g7esj" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="4_ajvt1"]
-[ext_resource type="Texture2D" uid="uid://icc7a1e7hflr" path="res://tiny_wizard/assets/art/violet_arrow.png" id="4_k26la"]
+[ext_resource type="Texture2D" uid="uid://boi0uhjm0bygt" path="res://tiny_wizard/assets/placeholder_art/shadow.png" id="4_ajvt1"]
+[ext_resource type="Texture2D" uid="uid://c2m1k63xs5pbc" path="res://tiny_wizard/assets/art/violet_arrow.png" id="4_k26la"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wj2ee"]
 atlas = ExtResource("4_k26la")
@@ -80,9 +80,10 @@ life_time = 1.2
 damage = 35.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0"]
+modulate = Color(0.470588, 0.439216, 0.329412, 1)
 y_sort_enabled = true
 position = Vector2(1.66667, -26.6667)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_uh41j")
 autoplay = "default"
 

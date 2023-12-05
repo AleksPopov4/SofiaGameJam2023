@@ -1,6 +1,7 @@
 extends Control
 
 func _ready():
+	$AudioStreamPlayer.play()
 	$First/Dialogue.messages.clear()
 	$First/Dialogue.messages = ["Gotta go fast. Vroom vroom."]
 	

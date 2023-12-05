@@ -1,4 +1,4 @@
-[gd_scene load_steps=46 format=3 uid="uid://bnuih6qfwgu2p"]
+[gd_scene load_steps=47 format=3 uid="uid://bnuih6qfwgu2p"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_4ld63"]
 [ext_resource type="Script" path="res://tiny_wizard/player/player_character.gd" id="2_q71sv"]
@@ -29,10 +29,11 @@
 [ext_resource type="Texture2D" uid="uid://c07ryu8pyjcdm" path="res://tiny_wizard/assets/art/player/WALKINGUP3.png" id="18_q1ciq"]
 [ext_resource type="Texture2D" uid="uid://swova08hql35" path="res://tiny_wizard/assets/art/player/WALKINGLEFT3.png" id="18_qchm8"]
 [ext_resource type="AudioStream" uid="uid://phowe6f1431j" path="res://tiny_wizard/assets/SOUNDS/player/HIT_4_V2.wav" id="19_i8nbk"]
+[ext_resource type="AudioStream" path="res://tiny_wizard/assets/SOUNDS/ELATE.wav" id="30_81dq3"]
 
 [sub_resource type="Resource" id="Resource_h2g7o"]
 script = ExtResource("5_mb7yt")
-max_speed = 500.0
+max_speed = 300.0
 acceleration = 0.4
 friction = 0.19
 impulse_force = 0.0
@@ -233,7 +234,7 @@ _data = {
 }
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ca7wa"]
-streams_count = 4
+streams_count = 5
 stream_0/stream = ExtResource("16_y2k3l")
 stream_0/weight = 1.0
 stream_1/stream = ExtResource("17_lcp2b")
@@ -242,6 +243,8 @@ stream_2/stream = ExtResource("18_4cuw3")
 stream_2/weight = 1.0
 stream_3/stream = ExtResource("19_i8nbk")
 stream_3/weight = 1.0
+stream_4/stream = ExtResource("30_81dq3")
+stream_4/weight = 1.0
 
 [node name="Character" groups=["player"] instance=ExtResource("1_4ld63")]
 y_sort_enabled = true
@@ -334,7 +337,7 @@ scale = Vector2(1.66667, 1.66667)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." index="8"]
 stream = SubResource("AudioStreamRandomizer_ca7wa")
-volume_db = 20.0
+volume_db = 1.0
 
 [connection signal="animation_finished" from="Visual/Head" to="Visual" method="_on_head_animation_finished"]
 

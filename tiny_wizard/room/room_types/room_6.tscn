@@ -1,27 +1,13 @@
-[gd_scene load_steps=16 format=3 uid="uid://bog1ldcsq4qxe"]
+[gd_scene load_steps=11 format=3 uid="uid://bog1ldcsq4qxe"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
 [ext_resource type="PackedScene" uid="uid://ck4361mvcutn7" path="res://tiny_wizard/enemies/bomb_enemy/bomb_enemy.tscn" id="2_5vhe4"]
-[ext_resource type="Texture2D" uid="uid://bj7kct0vurnjf" path="res://tiny_wizard/assets/art/rooms/stage_04.png" id="2_oyffd"]
-[ext_resource type="PackedScene" uid="uid://8gachgsj3jdx" path="res://tiny_wizard/enemies/red_fly/red_fly.tscn" id="3_7u7tu"]
+[ext_resource type="Texture2D" uid="uid://ocrdi6umvohk" path="res://tiny_wizard/assets/art/rooms/stage_04.png" id="2_oyffd"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="4_1orwj"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="5_v7c6v"]
 [ext_resource type="PackedScene" uid="uid://bo65cnuyl6iv6" path="res://tiny_wizard/enemies/charger/charger.tscn" id="6_r8ioo"]
 [ext_resource type="PackedScene" uid="uid://cdb6il7uu0i7v" path="res://tiny_wizard/items/hearts/half_shield.tscn" id="9_3xklu"]
 [ext_resource type="PackedScene" uid="uid://bicmr4efloojq" path="res://tiny_wizard/interactable_objects/barrels/Barrel.tscn" id="10_biuaq"]
-
-[sub_resource type="Resource" id="Resource_3h8km"]
-resource_local_to_scene = true
-script = ExtResource("4_1orwj")
-max_life = 65
-
-[sub_resource type="Resource" id="Resource_wol4w"]
-resource_local_to_scene = true
-script = ExtResource("5_v7c6v")
-max_speed = 90.0
-acceleration = 0.4
-friction = 0.1
-impulse_force = 500.0
 
 [sub_resource type="Resource" id="Resource_fqcjm"]
 resource_local_to_scene = true
@@ -35,19 +21,6 @@ max_speed = 90.0
 acceleration = 1.0
 friction = 0.5
 impulse_force = 0.0
-
-[sub_resource type="Resource" id="Resource_obeb7"]
-resource_local_to_scene = true
-script = ExtResource("4_1orwj")
-max_life = 65
-
-[sub_resource type="Resource" id="Resource_ojfwp"]
-resource_local_to_scene = true
-script = ExtResource("5_v7c6v")
-max_speed = 90.0
-acceleration = 0.4
-friction = 0.1
-impulse_force = 500.0
 
 [node name="Room" instance=ExtResource("1_43kv8")]
 
@@ -63,20 +36,10 @@ position = Vector2(514, 562)
 [node name="BombEnemy3" parent="Enemies" index="2" instance=ExtResource("2_5vhe4")]
 position = Vector2(513, 292)
 
-[node name="RedFly" parent="Enemies" index="3" instance=ExtResource("3_7u7tu")]
-position = Vector2(679, 452)
-character_stats = SubResource("Resource_3h8km")
-physics_stats = SubResource("Resource_wol4w")
-
-[node name="Charger" parent="Enemies" index="4" instance=ExtResource("6_r8ioo")]
+[node name="Charger" parent="Enemies" index="3" instance=ExtResource("6_r8ioo")]
 position = Vector2(261, 621)
 character_stats = SubResource("Resource_fqcjm")
 physics_stats = SubResource("Resource_anfnl")
-
-[node name="RedFly2" parent="Enemies" index="5" instance=ExtResource("3_7u7tu")]
-position = Vector2(374, 447)
-character_stats = SubResource("Resource_obeb7")
-physics_stats = SubResource("Resource_ojfwp")
 
 [node name="Barrel" parent="." index="7" instance=ExtResource("10_biuaq")]
 position = Vector2(676, 335)

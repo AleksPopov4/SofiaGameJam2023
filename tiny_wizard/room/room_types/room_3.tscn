@@ -1,7 +1,7 @@
 [gd_scene load_steps=18 format=3 uid="uid://clrh7n7dsc2nj"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_43kv8"]
-[ext_resource type="Texture2D" uid="uid://d0ee8ovcd2d35" path="res://tiny_wizard/assets/art/rooms/stage_02.png" id="2_ydw8p"]
+[ext_resource type="Texture2D" uid="uid://dij5ot2wnn54t" path="res://tiny_wizard/assets/art/rooms/stage_02.png" id="2_ydw8p"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_3ixsu"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="4_iprd5"]
 [ext_resource type="PackedScene" uid="uid://cnoc26x8qgyyw" path="res://tiny_wizard/enemies/black_fly/black_fly.tscn" id="5_01evn"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="tiny-wizard-demo"
-run/main_scene="res://tiny_wizard/main.tscn"
+run/main_scene="res://tiny_wizard/gui/main_menu.tscn"
 config/features=PackedStringArray("4.2")
 config/icon="res://icon.png"
 
@@ -23,6 +23,7 @@ Globals="*res://globals.tscn"
 
 window/size/viewport_width=1024
 window/size/viewport_height=800
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [gui]

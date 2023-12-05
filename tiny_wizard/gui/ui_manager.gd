@@ -23,7 +23,7 @@ func OnPlayerDeath():
 	end_screen_instance.set_defeat()
 
 func OnBossDeath():
-	$Winner.show()
+		get_tree().change_scene_to_file("res://tiny_wizard/gui/comic_ending_one.tscn")
 
 func _on_pop_up_on_button_pressed():
 	$PopUp.hide()

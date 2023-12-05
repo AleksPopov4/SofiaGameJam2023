@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://dbvt63dreirct"]
 
 [ext_resource type="PackedScene" uid="uid://de3l1l1odllgl" path="res://tiny_wizard/room/room.tscn" id="1_o627n"]
-[ext_resource type="Texture2D" uid="uid://d0ee8ovcd2d35" path="res://tiny_wizard/assets/art/rooms/stage_02.png" id="2_m0fo6"]
+[ext_resource type="Texture2D" uid="uid://dij5ot2wnn54t" path="res://tiny_wizard/assets/art/rooms/stage_02.png" id="2_m0fo6"]
 [ext_resource type="PackedScene" uid="uid://c5hydxk8d7a7u" path="res://tiny_wizard/enemies/spike/spike.tscn" id="3_14fun"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/character_stats.gd" id="3_ycsgk"]
 
@@ -26,6 +26,7 @@ script = ExtResource("3_ycsgk")
 max_life = 60
 
 [node name="Room" instance=ExtResource("1_o627n")]
+hide_left_door = true
 
 [node name="RoomWalls" parent="." index="0"]
 texture = ExtResource("2_m0fo6")

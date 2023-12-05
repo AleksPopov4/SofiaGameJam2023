@@ -77,6 +77,7 @@ icon = SubResource("AtlasTexture_5ixgr")
 labelName = "NORMAL"
 speed = 600.0
 life_time = 1.2
+damage = 50.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0"]
 modulate = Color(0, 0, 0.0117647, 1)

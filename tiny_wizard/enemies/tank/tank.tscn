@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://437audp01bpu"]
+[gd_scene load_steps=24 format=3 uid="uid://437audp01bpu"]
 
 [ext_resource type="PackedScene" uid="uid://ckan5lwiqvq2a" path="res://top-down-shooter-core/character/character.tscn" id="1_3jfth"]
 [ext_resource type="Script" path="res://top-down-shooter-core/character/character_stats/physics_stats.gd" id="3_w50yx"]
@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://2x3cao31y4dj" path="res://tiny_wizard/utils/show_damage/ShowDamage.tscn" id="10_yiaif"]
 [ext_resource type="PackedScene" uid="uid://c31jme86mv0yw" path="res://tiny_wizard/utils/healthbar/HealthBar.tscn" id="11_odrxv"]
 [ext_resource type="Texture2D" uid="uid://cryi212x7kqbd" path="res://tiny_wizard/assets/placeholder_art/effects/explosion2/explosionSmoke5.png" id="11_prifa"]
+[ext_resource type="AudioStream" uid="uid://b26y62x4fyfvb" path="res://tiny_wizard/assets/art/fx/HIT_1.wav" id="16_lm43n"]
+[ext_resource type="AudioStream" uid="uid://duccl3x0fo3cp" path="res://tiny_wizard/assets/art/fx/HIT_2.wav" id="17_wo6sq"]
+[ext_resource type="AudioStream" uid="uid://c5e4o3h1a3lmg" path="res://tiny_wizard/assets/art/fx/HIT_3.wav" id="18_ublh0"]
 
 [sub_resource type="Resource" id="Resource_lur6r"]
 script = ExtResource("3_w50yx")
@@ -51,6 +54,15 @@ radius = 646.523
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d2c5o"]
 size = Vector2(56, 64)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_585ae"]
+streams_count = 3
+stream_0/stream = ExtResource("16_lm43n")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("17_wo6sq")
+stream_1/weight = 1.0
+stream_2/stream = ExtResource("18_ublh0")
+stream_2/weight = 1.0
 
 [node name="Tank" groups=["enemy"] instance=ExtResource("1_3jfth")]
 process_mode = 4
@@ -118,6 +130,9 @@ offset_right = -47.0
 offset_bottom = -58.0
 scale = Vector2(0.5, 1)
 showHealthBar = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="6"]
+stream = SubResource("AudioStreamRandomizer_585ae")
 
 [connection signal="animation_finished" from="Visual/Turret/AnimatedSprite2D" to="Behavior" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Visual/Area2D" to="Behavior" method="_on_area_2d_body_entered"]

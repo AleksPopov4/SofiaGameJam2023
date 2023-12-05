@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c3u6n614g7eql"]
+[gd_scene load_steps=4 format=3 uid="uid://c3u6n614g7eql"]
 
 [ext_resource type="Script" path="res://tiny_wizard/gui/main_menu.gd" id="1_e56nc"]
-[ext_resource type="Texture2D" uid="uid://b7tk2kgqbdhd0" path="res://tiny_wizard/assets/art/comic/StartGame.png" id="2_6l61x"]
+[ext_resource type="Texture2D" uid="uid://s5icnf7c4dea" path="res://tiny_wizard/assets/art/comic/StartGame.png" id="2_6l61x"]
+[ext_resource type="AudioStream" uid="uid://u4ndeh1qtyww" path="res://tiny_wizard/assets/SOUNDS/MUSIC_MENU.wav" id="3_uhb0p"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -73,6 +74,9 @@ offset_right = 762.0
 offset_bottom = 349.0
 theme_override_font_sizes/font_size = 70
 text = "Lost Hope"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_uhb0p")
 
 [connection signal="pressed" from="VBoxContainer/MarginContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MarginContainer2/QuitButton" to="." method="_on_quit_button_pressed"]
